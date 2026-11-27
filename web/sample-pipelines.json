@@ -1,0 +1,156 @@
+{
+  "updated_at": "2026-11-27T11:02:00+08:00",
+  "hash": null,
+  "items": {
+    "quant/fincept-setup": {
+      "id": "quant/fincept-setup",
+      "project": "quant",
+      "stage": "data",
+      "state": "done",
+      "owner": "workbuddy",
+      "next": "codex",
+      "gate": "none",
+      "updated_at": "2026-11-27T09:12:00+08:00"
+    },
+    "quant/a-share-factor-scan": {
+      "id": "quant/a-share-factor-scan",
+      "project": "quant",
+      "stage": "research",
+      "state": "running",
+      "owner": "deepseek",
+      "next": "codex",
+      "gate": "none",
+      "updated_at": "2026-11-27T10:52:00+08:00"
+    },
+    "quant/ma-cross-backtest": {
+      "id": "quant/ma-cross-backtest",
+      "project": "quant",
+      "stage": "backtest",
+      "state": "running",
+      "owner": "codex",
+      "next": "deepseek",
+      "gate": "none",
+      "updated_at": "2026-11-27T10:58:00+08:00"
+    },
+    "quant/ma-cross-review": {
+      "id": "quant/ma-cross-review",
+      "project": "quant",
+      "stage": "review",
+      "state": "waiting_user",
+      "owner": "deepseek",
+      "next": "grokbot",
+      "gate": "user_confirm",
+      "updated_at": "2026-11-27T10:20:00+08:00"
+    },
+    "quant/weekly-report": {
+      "id": "quant/weekly-report",
+      "project": "quant",
+      "stage": "report",
+      "state": "ready",
+      "owner": "openai",
+      "next": "grokbot",
+      "gate": "none",
+      "updated_at": "2026-11-27T08:30:00+08:00"
+    },
+    "quant/data-cleanup": {
+      "id": "quant/data-cleanup",
+      "project": "quant",
+      "stage": "coverage",
+      "state": "blocked",
+      "owner": "workbuddy",
+      "next": "grokbot",
+      "gate": "error",
+      "updated_at": "2026-11-27T10:38:00+08:00"
+    },
+    "foreign-trade/market-bd-survey": {
+      "id": "foreign-trade/market-bd-survey",
+      "project": "foreign-trade",
+      "stage": "调研",
+      "state": "done",
+      "owner": "workbuddy",
+      "next": "openai",
+      "gate": "none",
+      "updated_at": "2026-11-27T08:05:00+08:00"
+    },
+    "foreign-trade/led-lamp-selection": {
+      "id": "foreign-trade/led-lamp-selection",
+      "project": "foreign-trade",
+      "stage": "selection",
+      "state": "running",
+      "owner": "openai",
+      "next": "deepseek",
+      "gate": "none",
+      "updated_at": "2026-11-27T10:47:00+08:00"
+    },
+    "foreign-trade/led-lamp-promo": {
+      "id": "foreign-trade/led-lamp-promo",
+      "project": "foreign-trade",
+      "stage": "promo",
+      "state": "ready",
+      "owner": "openai",
+      "next": "gemini",
+      "gate": "none",
+      "updated_at": "2026-11-27T10:10:00+08:00"
+    },
+    "foreign-trade/led-lamp-quote": {
+      "id": "foreign-trade/led-lamp-quote",
+      "project": "foreign-trade",
+      "stage": "docs",
+      "state": "blocked",
+      "owner": "openai",
+      "next": "grokbot",
+      "gate": "error",
+      "updated_at": "2026-11-27T10:31:00+08:00"
+    },
+    "foreign-trade/inquiry-ru-0007": {
+      "id": "foreign-trade/inquiry-ru-0007",
+      "project": "foreign-trade",
+      "stage": "followup",
+      "state": "waiting_user",
+      "owner": "openai",
+      "next": "grokbot",
+      "gate": "external_send",
+      "updated_at": "2026-11-27T10:44:00+08:00"
+    },
+    "foreign-trade/inquiry-ru-0005": {
+      "id": "foreign-trade/inquiry-ru-0005",
+      "project": "foreign-trade",
+      "stage": "followup",
+      "state": "review",
+      "owner": "deepseek",
+      "next": "openai",
+      "gate": "none",
+      "updated_at": "2026-11-27T09:50:00+08:00"
+    },
+    "foreign-trade/shipment-0003": {
+      "id": "foreign-trade/shipment-0003",
+      "project": "foreign-trade",
+      "stage": "logistics",
+      "state": "running",
+      "owner": "instabox",
+      "next": "workbuddy",
+      "gate": "none",
+      "updated_at": "2026-11-27T04:40:00+08:00"
+    },
+    "foreign-trade/fx-profit-sheet": {
+      "id": "foreign-trade/fx-profit-sheet",
+      "project": "foreign-trade",
+      "stage": "finance",
+      "state": "waiting_user",
+      "owner": "workbuddy",
+      "next": "grokbot",
+      "gate": "spend",
+      "updated_at": "2026-11-27T10:15:00+08:00"
+    },
+    "ai-office/workflow-board": {
+      "id": "ai-office/workflow-board",
+      "project": "ai-office",
+      "stage": "build",
+      "state": "running",
+      "owner": "gemini",
+      "next": "deepseek",
+      "gate": "none",
+      "updated_at": "2026-11-27T11:02:00+08:00"
+    }
+  }
+}

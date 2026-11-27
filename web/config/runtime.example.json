@@ -1,0 +1,8 @@
+{
+  "mode": "cloud",
+  "local_status_dir": "../status/",
+  "api_base": "https://<worker名>.<子域>.workers.dev",
+  "poll_interval_ms": 5000,
+  "token_storage_key": "ai-office-view-token",
+  "vapid_public_key": ""
+}

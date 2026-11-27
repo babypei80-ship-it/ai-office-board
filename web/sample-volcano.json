@@ -1,0 +1,9 @@
+{
+  "id": "volcano",
+  "name": "火山方舟视频",
+  "role": "视频",
+  "model": "doubao-seedance-pro",
+  "status": "running",
+  "task": "正在渲染 15 秒竖屏产品功能演示样片（分镜 3/4）",
+  "updated_at": "2026-11-27T09:30:00+08:00"
+}

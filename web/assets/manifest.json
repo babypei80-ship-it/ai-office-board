@@ -1,0 +1,655 @@
+{
+  "version": 3.1,
+  "alpha_threshold": 20,
+  "opaque_alpha_threshold": 250,
+  "sprite_target_height": 600,
+  "avatar_size": 256,
+  "bg_quality": 85,
+  "background": {
+    "path": "assets/office-bg.webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "sprites": {
+    "grokbot": {
+      "seated": {
+        "path": "assets/sprites/grokbot-seated.webp",
+        "width": 392,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 989,
+        "cropped_height": 1512,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          14,
+          14,
+          1003,
+          1526
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/grokbot-walk.webp",
+        "width": 370,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 758,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          133,
+          153,
+          891,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/grokbot-rest.webp",
+        "width": 368,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 675,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          174,
+          218,
+          849,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "openai": {
+      "seated": {
+        "path": "assets/sprites/openai-seated.webp",
+        "width": 369,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 913,
+        "cropped_height": 1484,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          28,
+          22,
+          941,
+          1506
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/openai-walk.webp",
+        "width": 360,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 738,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          143,
+          153,
+          881,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/openai-rest.webp",
+        "width": 373,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 684,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          170,
+          218,
+          854,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "workbuddy": {
+      "seated": {
+        "path": "assets/sprites/workbuddy-seated.webp",
+        "width": 343,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 859,
+        "cropped_height": 1501,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          38,
+          30,
+          897,
+          1531
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/workbuddy-walk.webp",
+        "width": 352,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 722,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          151,
+          153,
+          873,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/workbuddy-rest.webp",
+        "width": 389,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 713,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          155,
+          218,
+          868,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "codex": {
+      "seated": {
+        "path": "assets/sprites/codex-seated.webp",
+        "width": 384,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 929,
+        "cropped_height": 1452,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          37,
+          26,
+          966,
+          1478
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/codex-walk.webp",
+        "width": 356,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 730,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          147,
+          153,
+          877,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/codex-rest.webp",
+        "width": 371,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 681,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          171,
+          218,
+          852,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "deepseek": {
+      "seated": {
+        "path": "assets/sprites/deepseek-seated.webp",
+        "width": 366,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 867,
+        "cropped_height": 1421,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          100,
+          63,
+          967,
+          1484
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/deepseek-walk.webp",
+        "width": 370,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 758,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          133,
+          153,
+          891,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/deepseek-rest.webp",
+        "width": 357,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 655,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          184,
+          218,
+          839,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "gemini": {
+      "seated": {
+        "path": "assets/sprites/gemini-seated.webp",
+        "width": 377,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 921,
+        "cropped_height": 1466,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          67,
+          15,
+          988,
+          1481
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/gemini-walk.webp",
+        "width": 357,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 732,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          146,
+          153,
+          878,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/gemini-rest.webp",
+        "width": 386,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 708,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          158,
+          218,
+          866,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "claude": {
+      "seated": {
+        "path": "assets/sprites/claude-seated.webp",
+        "width": 396,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 976,
+        "cropped_height": 1477,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          31,
+          39,
+          1007,
+          1516
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/claude-walk.webp",
+        "width": 332,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 680,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          172,
+          153,
+          852,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/claude-rest.webp",
+        "width": 384,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 704,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          160,
+          218,
+          864,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "eggbot": {
+      "seated": {
+        "path": "assets/sprites/eggbot-seated.webp",
+        "width": 407,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 951,
+        "cropped_height": 1403,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          31,
+          66,
+          982,
+          1469
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/eggbot-walk.webp",
+        "width": 339,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 694,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          165,
+          153,
+          859,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/eggbot-rest.webp",
+        "width": 358,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 657,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          183,
+          218,
+          840,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "instabox": {
+      "seated": {
+        "path": "assets/sprites/instabox-seated.webp",
+        "width": 371,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 884,
+        "cropped_height": 1431,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          67,
+          11,
+          951,
+          1442
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/instabox-walk.webp",
+        "width": 291,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 596,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          214,
+          153,
+          810,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/instabox-rest.webp",
+        "width": 341,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 625,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          199,
+          218,
+          824,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "github": {
+      "seated": {
+        "path": "assets/sprites/github-seated.webp",
+        "width": 382,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 891,
+        "cropped_height": 1399,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          63,
+          62,
+          954,
+          1461
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/github-walk.webp",
+        "width": 336,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 688,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          168,
+          153,
+          856,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/github-rest.webp",
+        "width": 371,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 681,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          171,
+          218,
+          852,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    },
+    "volcano": {
+      "seated": {
+        "path": "assets/sprites/volcano-seated.webp",
+        "width": 364,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 909,
+        "cropped_height": 1497,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          27,
+          17,
+          936,
+          1514
+        ],
+        "alpha_threshold": 20
+      },
+      "walk": {
+        "path": "assets/sprites/volcano-walk.webp",
+        "width": 332,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 681,
+        "cropped_height": 1230,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          171,
+          153,
+          852,
+          1383
+        ],
+        "alpha_threshold": 20
+      },
+      "rest": {
+        "path": "assets/sprites/volcano-rest.webp",
+        "width": 347,
+        "height": 600,
+        "cropped": true,
+        "cropped_width": 637,
+        "cropped_height": 1100,
+        "original_width": 1024,
+        "original_height": 1536,
+        "bbox": [
+          193,
+          218,
+          830,
+          1318
+        ],
+        "alpha_threshold": 20
+      }
+    }
+  },
+  "avatars": {
+    "grokbot": {
+      "path": "assets/avatars/grokbot.webp",
+      "width": 256,
+      "height": 256
+    },
+    "openai": {
+      "path": "assets/avatars/openai.webp",
+      "width": 256,
+      "height": 256
+    },
+    "workbuddy": {
+      "path": "assets/avatars/workbuddy.webp",
+      "width": 256,
+      "height": 256
+    },
+    "codex": {
+      "path": "assets/avatars/codex.webp",
+      "width": 256,
+      "height": 256
+    },
+    "deepseek": {
+      "path": "assets/avatars/deepseek.webp",
+      "width": 256,
+      "height": 256
+    },
+    "gemini": {
+      "path": "assets/avatars/gemini.webp",
+      "width": 256,
+      "height": 256
+    },
+    "claude": {
+      "path": "assets/avatars/claude.webp",
+      "width": 256,
+      "height": 256
+    },
+    "eggbot": {
+      "path": "assets/avatars/eggbot.webp",
+      "width": 256,
+      "height": 256
+    },
+    "instabox": {
+      "path": "assets/avatars/instabox.webp",
+      "width": 256,
+      "height": 256
+    },
+    "github": {
+      "path": "assets/avatars/github.webp",
+      "width": 256,
+      "height": 256
+    },
+    "volcano": {
+      "path": "assets/avatars/volcano.webp",
+      "width": 256,
+      "height": 256
+    }
+  }
+}

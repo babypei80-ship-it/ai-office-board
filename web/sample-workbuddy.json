@@ -1,0 +1,9 @@
+{
+  "id": "workbuddy",
+  "name": "WorkBuddy工具人",
+  "role": "中文润色",
+  "model": "workbuddy-cn-v3",
+  "status": "idle",
+  "task": "上一轮长文语气润色已收尾，当前空闲待命",
+  "updated_at": "2026-11-27T08:55:00+08:00"
+}

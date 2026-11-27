@@ -1,0 +1,46 @@
+# ===== 本地口令、真实部署配置（绝不提交）=====
+# Secrets and the real deployment config stay on your machine.
+.dev.vars
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+wrangler.local.toml
+*.local.toml
+# 口令 / 私钥文件
+*token*
+!*token*.py
+!*token*.js
+!*token*.md
+*.pem
+*.key
+vapid-*
+auth.json
+
+# ===== 依赖与 wrangler 本地产物 =====
+node_modules/
+.npm/
+.cache/
+.wrangler/
+.dev.vars.tmp
+
+# ===== 同步脚本本地 hash / 状态 =====
+sync-state/
+.sync-hash
+*.hash
+last-ok.hash
+
+# ===== 测试与系统垃圾 =====
+coverage/
+.nyc_output/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.bak-*
+tmp/
+.tmp/

@@ -1,0 +1,9 @@
+{
+  "id": "codex",
+  "name": "CODEX工具人",
+  "role": "代码与出图",
+  "model": "codex-5.4-high",
+  "status": "blocked",
+  "task": "批量出图脚本缺少透明底目标尺寸规范，卡在导出参数确认",
+  "updated_at": "2026-11-27T10:02:00+08:00"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "instabox",
+  "name": "InstaBox管家",
+  "role": "服务器运维",
+  "model": "instabox-ops-v2",
+  "status": "running",
+  "task": "正在巡检本地机房节点磁盘水位与容器健康探针",
+  "updated_at": "2026-11-27T10:44:00+08:00"
+}

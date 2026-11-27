@@ -1,0 +1,9 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek工具人",
+  "role": "数据分析与复核",
+  "model": "deepseek-r2-reasoner",
+  "status": "waiting",
+  "task": "已完成近 30 天转化漏斗复核，等待你确认是否剔除灰度测试账号",
+  "updated_at": "2026-11-27T03:22:00+08:00"
+}

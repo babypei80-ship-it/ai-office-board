@@ -1,0 +1,9 @@
+{
+  "id": "gemini",
+  "name": "Gemini工具人",
+  "role": "调研与审图",
+  "model": "gemini-3.5-pro",
+  "status": "running",
+  "task": "正在审校 v3 动态办公室页面视觉与交互布局",
+  "updated_at": "2026-11-27T10:50:00+08:00"
+}

@@ -1,0 +1,48 @@
+# ===== 本地运行产物 / 真实数据（不要提交）=====
+# 本地导出的真实流程摘要（sync.py --export-pipelines 生成）
+pipelines-local.json
+# 本地运行配置（里面可能有真实 Worker 地址）；仓库只提交 config/runtime.example.json
+config/runtime.json
+# 各 Bot 的真实心跳在 ../status/，由上层 .gitignore 负责
+
+# ===== 工作过程文件 =====
+# 给各个工具人的历史提示词
+PROMPT-*.md
+PROMPT.md
+# 验收截图、第三方参考图
+screenshots-check/
+_ref/
+
+# ===== 依赖与缓存 =====
+node_modules/
+.wrangler/
+sync-state/
+.cache/
+__pycache__/
+*.pyc
+
+# ===== 口令 / 私钥文件 =====
+.dev.vars
+.env
+.env.*
+!.env.example
+*token*
+!*token*.py
+!*token*.js
+!*token*.md
+*.pem
+*.key
+vapid-*
+auth.json
+
+# ===== 杂项 =====
+*.bak
+*.bak-*
+*~
+*.tmp
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

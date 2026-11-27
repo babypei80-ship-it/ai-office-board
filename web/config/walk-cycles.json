@@ -1,0 +1,246 @@
+{
+  "version": 3,
+  "source": "walk-v4 (grokbot), walk-v3 (deepseek), walk-v2 (其余已启用角色), walk-v1 (instabox)",
+  "notes": "enabled=true 才用 4 帧走动并要求 file 已复制到 web/assets/sprites/。11 个角色目前全部启用。来源：grokbot=walk-v4，deepseek=walk-v3，instabox=walk-v1（后续批次原样沿用），其余=walk-v2。",
+  "characters": {
+    "grokbot": {
+      "enabled": true,
+      "file": "./assets/sprites/grokbot-walk-sheet.png",
+      "frame_w": 144,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        72,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "来源 walk-v4。抽查：网页尺寸下 f0/f2 能靠亮蓝白鞋底与深灰鞋对调分辨换腿；统计小孔是睫毛/衣扣内暗影，不是背景黑洞。证据 v4/spot-check/。"
+    },
+    "openai": {
+      "enabled": true,
+      "file": "./assets/sprites/openai-walk-sheet.png",
+      "frame_w": 144,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        72,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "v2 抽查：f1 后踢、f3 前抬、臂摆交替已实看。f0/f2 下半身因裙摆剪影接近记存疑，不影响循环。"
+    },
+    "workbuddy": {
+      "enabled": true,
+      "file": "./assets/sprites/workbuddy-walk-sheet.png",
+      "frame_w": 144,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        72,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "v2 审图可接入：光环黑孔、胸章 ✓ 反字及 f1/f3 重复已修。本轮未单独放大抽查，按审图接入。"
+    },
+    "codex": {
+      "enabled": true,
+      "file": "./assets/sprites/codex-walk-sheet.png",
+      "frame_w": 144,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        72,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "v2 审图可接入：尾圈/裙下黑孔已清，f1 后踢/f3 前抬与臂摆交替清晰。本轮未单独放大抽查，按审图接入。"
+    },
+    "deepseek": {
+      "enabled": true,
+      "file": "./assets/sprites/deepseek-walk-sheet.png",
+      "frame_w": 152,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        76,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "来源 walk-v3。抽查：f1 裙右下残膝已去掉，f0/f2 双臂已对调。证据 v4/spot-check/。"
+    },
+    "gemini": {
+      "enabled": true,
+      "file": "./assets/sprites/gemini-walk-sheet.png",
+      "frame_w": 152,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        76,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "v2 审图可接入：金环黑孔与 f1/f3 重复、臂摆同向已修。本轮未单独放大抽查，按审图接入。"
+    },
+    "claude": {
+      "enabled": true,
+      "file": "./assets/sprites/claude-walk-sheet.png",
+      "frame_w": 136,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        68,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "v2 抽查：f1 后踢、f3 前抬已实看。f0/f2 下半身因裙摆剪影接近记存疑，循环可读。"
+    },
+    "eggbot": {
+      "enabled": true,
+      "file": "./assets/sprites/eggbot-walk-sheet.png",
+      "frame_w": 152,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        76,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "hop",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lift_px": [
+        0,
+        29,
+        47,
+        0
+      ],
+      "note": "v2 审图可接入：白灰底与空中走步已修，hop 离地 lift_px=[0,29,47,0]，f3 双脚落地。本轮未单独放大抽查，按审图接入。"
+    },
+    "instabox": {
+      "enabled": true,
+      "file": "./assets/sprites/instabox-walk-sheet.png",
+      "frame_w": 128,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        64,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "content_top": 20,
+      "content_h": 224,
+      "note": "与 v1 像素一致。抽查确认仅帧序问题：接入侧使用 frame_order [0,3,2,1]，像素未改。"
+    },
+    "github": {
+      "enabled": true,
+      "file": "./assets/sprites/github-walk-sheet.png",
+      "frame_w": 144,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        72,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "v2 审图可接入：尾腔黑孔已清，白条纹近侧腿四帧换腿与交叉相位准确。本轮未单独放大抽查，按审图接入。"
+    },
+    "volcano": {
+      "enabled": true,
+      "file": "./assets/sprites/volcano-walk-sheet.png",
+      "frame_w": 136,
+      "frame_h": 256,
+      "frame_count": 4,
+      "anchor": [
+        68,
+        244
+      ],
+      "frame_ms": 120,
+      "mode": "step",
+      "mirror_for_left": true,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "note": "v2 审图可接入：全息环黑孔已清，蓝条纹近侧腿四帧换腿准确。本轮未单独放大抽查，按审图接入。"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ai-office-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 办公室看板 Cloudflare Worker 与本地同步脚本（只含代码与本地自测，不部署）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "bash ./run-tests.sh",
+    "dev": "wrangler dev --local --persist-to .wrangler/state"
+  },
+  "devDependencies": {
+    "wrangler": "^4.51.0"
+  }
+}

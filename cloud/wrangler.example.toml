@@ -1,0 +1,39 @@
+# wrangler.example.toml —— AI 办公室看板 Worker 的部署配置模板（可提交）。
+# A deployable config template for the AI Office status Worker (safe to commit).
+#
+# 用法 / Usage
+#   1. cp wrangler.example.toml wrangler.local.toml
+#      （wrangler.local.toml 在 .gitignore 里，只留在你本机，权限建议 chmod 600）
+#   2. wrangler kv namespace create "STATUS_KV"      把输出的 id 填到下面的 [[kv_namespaces]]
+#   3. 把 ALLOWED_ORIGIN 改成你自己的 Pages 域名（不要用 *）
+#   4. wrangler secret put SYNC_TOKEN                 sync.py 上传用
+#      wrangler secret put VIEW_TOKEN                 浏览器查看用
+#      （推送可选：wrangler secret put VAPID_PRIVATE_KEY，见 README）
+#   5. wrangler deploy -c wrangler.local.toml
+#
+# 口令、私钥一律用 `wrangler secret put` 写入，绝不要写进任何 toml 文件。
+# Never put tokens or private keys in any toml file; use `wrangler secret put`.
+
+name = "ai-office-status"
+main = "src/index.js"
+compatibility_date = "2026-11-26"
+workers_dev = true
+
+[vars]
+# 逗号分隔多个 Origin，必须是完整的 https 源（不带路径），不要使用 *。
+# Comma-separated list of full https origins. Do not use "*".
+ALLOWED_ORIGIN = "https://REPLACE_WITH_YOUR_PAGES_PROJECT.pages.dev"
+
+# ---- Web Push（可选 / optional）----
+# 公钥与联系人不算秘密，可在这里取消注释填写，也可用 wrangler secret put；同名变量只能二选一。
+# VAPID_PUBLIC_KEY = "REPLACE_WITH_VAPID_PUBLIC_KEY"
+# VAPID_SUBJECT = "mailto:REPLACE_ME@example.com"
+# MAX_PUSH_SUBSCRIPTIONS = "50"
+# PUSH_ALLOWED_HOSTS = "fcm.googleapis.com,push.services.mozilla.com,notify.windows.com,push.apple.com"
+# VAPID_PRIVATE_KEY 只能用 `wrangler secret put VAPID_PRIVATE_KEY` 写入。
+
+[[kv_namespaces]]
+binding = "STATUS_KV"
+# wrangler kv namespace create "STATUS_KV" 输出的 id（32 位十六进制）
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+# preview_id = "REPLACE_WITH_KV_PREVIEW_ID"

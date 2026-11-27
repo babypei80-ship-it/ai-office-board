@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 办公室 · 团队实时看板</title>
+  <meta name="description" content="AI 工具人实时状态看板">
+  <meta name="theme-color" content="#2d3834">
+  <!-- PWA：安卓/桌面 Chrome 读 manifest；iOS 读下面的 apple-* 标签 -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AI 办公室">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./workbench.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">AI</div>
+        <div class="brand-text">
+          <h1 class="brand-title">AI 办公室</h1>
+          <p id="brand-subtitle" class="brand-subtitle">本地动态协作看板</p>
+        </div>
+        <span id="mode-badge" class="mode-badge" hidden>示例数据模式</span>
+      </div>
+
+      <div class="topbar-controls">
+        <a id="attention-jump" class="attention-pill" href="#attention-section" hidden>
+          <span class="attention-pill-dot" aria-hidden="true"></span>
+          <span id="attention-jump-text">待关注 0</span>
+        </a>
+
+        <div class="refresh-meta" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="refresh-label">上次刷新：</span>
+          <time id="last-refresh-time" class="refresh-time">--:--:--</time>
+        </div>
+
+        <button id="refresh-btn" class="btn-subtle" type="button" title="立即刷新状态">
+          刷新
+        </button>
+
+        <button id="push-toggle-btn" class="btn-subtle" type="button" hidden aria-pressed="false" title="状态变成卡住、等待确认或欠费时推送通知">
+          开启通知
+        </button>
+
+        <button id="clear-token-btn" class="btn-subtle btn-danger-subtle" type="button" hidden>
+          退出/清除口令
+        </button>
+
+        <a id="mode-switch-link" class="btn-subtle btn-link" href="?sample=1">
+          示例数据
+        </a>
+      </div>
+    </header>
+
+    <!-- 视图切换：办公室 / 业务流程 -->
+    <nav class="view-tabs" id="view-tabs" role="tablist" aria-label="切换视图">
+      <button id="view-tab-office" class="view-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="view-office">
+        <span aria-hidden="true">🏢</span> 办公室
+      </button>
+      <button id="view-tab-flow" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="view-flow">
+        <span aria-hidden="true">🔀</span> 业务流程
+      </button>
+    </nav>
+
+    <!-- 云端模式口令输入条（无口令或 401/403 时显示） -->
+    <section id="cloud-auth-panel" class="cloud-banner cloud-auth-panel" aria-live="polite" hidden>
+      <form id="cloud-auth-form" class="cloud-auth-form" autocomplete="off">
+        <label for="cloud-token-input" id="cloud-auth-msg" class="cloud-auth-msg">请输入看板访问口令</label>
+        <div class="cloud-auth-controls">
+          <input
+            id="cloud-token-input"
+            class="cloud-token-input"
+            type="password"
+            name="view-token"
+            autocomplete="off"
+            placeholder="请输入看板访问口令"
+            required
+          >
+          <button id="cloud-token-save-btn" class="btn-subtle btn-primary-subtle" type="submit">
+            保存
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 通知提示条（开启/关闭结果、iPhone 需先添加到主屏幕等） -->
+    <div id="push-hint" class="cloud-banner push-hint" role="status" aria-live="polite" hidden>
+      <span id="push-hint-text"></span>
+      <button id="push-hint-close" class="push-hint-close" type="button" aria-label="关闭提示">×</button>
+    </div>
+
+    <!-- 网络异常提示条（退避重试期间显示，恢复后自动隐藏） -->
+    <div id="connection-banner" class="cloud-banner connection-banner" role="status" aria-live="polite" hidden>
+      <span id="connection-banner-text">连接失败，稍后重试</span>
+    </div>
+
+    <main class="main-content" id="view-office" role="tabpanel" aria-labelledby="view-tab-office">
+      <!-- 1. 等距办公室场景 -->
+      <section class="scene-card" aria-labelledby="scene-heading">
+        <h2 id="scene-heading" class="sr-only">等距办公室场景</h2>
+
+        <div class="office-scroll">
+          <div class="office-stage" id="office-stage">
+            <!-- 顶中状态悬浮胶囊 -->
+            <div class="scene-hud-pill" aria-live="polite">
+              <span class="hud-dot" aria-hidden="true"></span>
+              <span id="hud-clock">北京时间 --:--</span>
+              <span class="hud-sep" aria-hidden="true">·</span>
+              <span id="hud-summary">载入中…</span>
+            </div>
+
+            <!-- 优先底图：./assets/office-bg.webp -> ../sprites/office-bg.png -> 下方 SVG -->
+            <img
+              id="office-bg-img"
+              class="office-bg-img"
+              alt="AI 办公室俯视底图"
+              hidden
+            >
+
+            <!-- 默认等距办公室 SVG（底图缺失时自动呈现） -->
+            <svg
+              id="office-svg-bg"
+              class="office-svg-bg"
+              viewBox="0 0 1200 675"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="等距俯视办公室：弧形落地窗、休息区沙发、会议室与九个工位"
+              hidden
+            >
+              <defs>
+                <!-- 外部暗暖背景 -->
+                <linearGradient id="bg-outer" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2c2b29" />
+                  <stop offset="55%" stop-color="#22211f" />
+                  <stop offset="100%" stop-color="#1a1918" />
+                </linearGradient>
+
+                <!-- 室内石材/微水泥地板 -->
+                <radialGradient id="floor-stone" cx="48%" cy="46%" r="62%">
+                  <stop offset="0%" stop-color="#ddd5cb" />
+                  <stop offset="55%" stop-color="#c9bfb4" />
+                  <stop offset="100%" stop-color="#b2a79b" />
+                </radialGradient>
+
+                <!-- 弧形落地窗外天空与日照 -->
+                <linearGradient id="window-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c8dceb" />
+                  <stop offset="55%" stop-color="#e3ebf0" />
+                  <stop offset="100%" stop-color="#f3e6d3" />
+                </linearGradient>
+
+                <!-- 落地窗斜射暖光 -->
+                <linearGradient id="sun-beam" x1="0%" y1="0%" x2="100%" y2="85%">
+                  <stop offset="0%" stop-color="#fff3dc" stop-opacity="0.34" />
+                  <stop offset="65%" stop-color="#fff3dc" stop-opacity="0.10" />
+                  <stop offset="100%" stop-color="#fff3dc" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- 墙体厚度渐变 -->
+                <linearGradient id="wall-body" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ece5dc" />
+                  <stop offset="35%" stop-color="#cfc6ba" />
+                  <stop offset="100%" stop-color="#7c736a" />
+                </linearGradient>
+
+                <!-- 木质桌面渐变 -->
+                <linearGradient id="desk-wood" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b684d" />
+                  <stop offset="100%" stop-color="#5d422f" />
+                </linearGradient>
+
+                <!-- 主管位胡桃木桌面 -->
+                <linearGradient id="desk-exec" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9e744e" />
+                  <stop offset="55%" stop-color="#735036" />
+                  <stop offset="100%" stop-color="#4f3522" />
+                </linearGradient>
+
+                <!-- 休息区地毯 -->
+                <radialGradient id="rug-lounge" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#bfb5a8" />
+                  <stop offset="100%" stop-color="#9e9487" />
+                </radialGradient>
+
+                <!-- 主管位中枢地垫 -->
+                <radialGradient id="rug-center" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#efe6d8" stop-opacity="0.72" />
+                  <stop offset="72%" stop-color="#d7cbb9" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#c4b7a5" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- 玻璃隔断渐变 -->
+                <linearGradient id="glass-pane" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e5f0f6" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#9ab3c2" stop-opacity="0.16" />
+                </linearGradient>
+
+                <!-- 装饰水景蓝纹 -->
+                <radialGradient id="accent-orb" cx="45%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#3c6699" />
+                  <stop offset="70%" stop-color="#1f3b61" />
+                  <stop offset="100%" stop-color="#142642" />
+                </radialGradient>
+
+                <!-- 柔和投影 -->
+                <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#221c16" flood-opacity="0.24" />
+                </filter>
+                <filter id="desk-shadow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#261f18" flood-opacity="0.28" />
+                </filter>
+
+                <!-- 地板裁剪路径 -->
+                <clipPath id="floor-clip">
+                  <path d="M 96 295 C 96 125, 250 56, 575 56 C 725 56, 785 88, 845 78 C 915 66, 1085 60, 1118 215 C 1142 330, 1135 470, 1088 552 C 1030 640, 825 636, 610 636 C 365 636, 195 634, 124 558 C 72 500, 96 392, 96 295 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- 外部底色 -->
+              <rect width="1200" height="675" fill="url(#bg-outer)" />
+
+              <!-- 建筑外墙立体阴影 -->
+              <path
+                d="M 88 298 C 88 118, 246 46, 575 46 C 728 46, 788 79, 848 69 C 920 57, 1094 52, 1128 214 C 1152 332, 1146 476, 1096 562 C 1036 650, 826 648, 610 648 C 362 648, 188 644, 116 566 C 62 506, 88 396, 88 298 Z"
+                fill="#151412"
+                opacity="0.65"
+              />
+
+              <!-- 室内地板主轮廓 -->
+              <path
+                d="M 96 295 C 96 125, 250 56, 575 56 C 725 56, 785 88, 845 78 C 915 66, 1085 60, 1118 215 C 1142 330, 1135 470, 1088 552 C 1030 640, 825 636, 610 636 C 365 636, 195 634, 124 558 C 72 500, 96 392, 96 295 Z"
+                fill="url(#floor-stone)"
+                stroke="#6b635a"
+                stroke-width="14"
+              />
+
+              <!-- 室内地板细节（裁剪在室内） -->
+              <g clip-path="url(#floor-clip)">
+                <!-- 等距细网格纹理 -->
+                <g stroke="#ffffff" stroke-opacity="0.11" stroke-width="1">
+                  <line x1="60" y1="220" x2="1160" y2="220" />
+                  <line x1="60" y1="350" x2="1160" y2="350" />
+                  <line x1="60" y1="480" x2="1160" y2="480" />
+                  <line x1="300" y1="50" x2="210" y2="650" />
+                  <line x1="520" y1="50" x2="480" y2="650" />
+                  <line x1="740" y1="50" x2="770" y2="650" />
+                  <line x1="960" y1="50" x2="1030" y2="650" />
+                </g>
+
+                <!-- 弧形落地窗透射日光 -->
+                <polygon points="120,165 360,62 670,410 320,565" fill="url(#sun-beam)" />
+                <polygon points="410,60 660,58 955,405 685,480" fill="url(#sun-beam)" opacity="0.82" />
+
+                <!-- 顶部弧形落地窗玻璃带 -->
+                <path
+                  d="M 102 278 C 102 128, 252 62, 575 62 C 698 62, 756 80, 808 82 L 808 118 C 752 115, 696 98, 575 98 C 272 98, 138 156, 134 282 Z"
+                  fill="url(#window-sky)"
+                  opacity="0.88"
+                />
+                <!-- 落地窗黑色窗框竖梃 -->
+                <g stroke="#2d3033" stroke-width="3" opacity="0.72">
+                  <line x1="158" y1="168" x2="178" y2="195" />
+                  <line x1="230" y1="115" x2="246" y2="146" />
+                  <line x1="316" y1="84" x2="326" y2="116" />
+                  <line x1="412" y1="68" x2="418" y2="101" />
+                  <line x1="510" y1="63" x2="512" y2="96" />
+                  <line x1="608" y1="64" x2="606" y2="97" />
+                  <line x1="704" y1="73" x2="698" y2="106" />
+                  <line x1="786" y1="83" x2="778" y2="116" />
+                </g>
+                <!-- 窗台内沿线 -->
+                <path
+                  d="M 134 282 C 138 156, 272 98, 575 98 C 696 98, 752 115, 808 118"
+                  fill="none"
+                  stroke="#5b544d"
+                  stroke-width="4"
+                />
+
+                <!-- ========= 左上：休息区（地毯 + 弧形沙发 + 茶几 + 单椅） ========= -->
+                <g id="zone-lounge">
+                  <ellipse cx="235" cy="182" rx="118" ry="74" fill="url(#rug-lounge)" opacity="0.85" />
+                  <!-- 弧形大沙发 -->
+                  <path
+                    d="M 150 202 C 146 146, 206 112, 286 118 C 306 120, 322 128, 330 140 L 308 155 C 299 144, 284 139, 266 138 C 216 135, 174 158, 176 198 Z"
+                    fill="#b8aea2"
+                    stroke="#7b7166"
+                    stroke-width="2"
+                    filter="url(#soft-shadow)"
+                  />
+                  <!-- 沙发靠背与抱枕 -->
+                  <path
+                    d="M 148 198 C 142 138, 206 105, 290 112 C 310 114, 326 123, 334 135"
+                    fill="none"
+                    stroke="#8e8478"
+                    stroke-width="8"
+                    stroke-linecap="round"
+                  />
+                  <rect x="220" y="120" width="16" height="12" rx="3" fill="#6f7a58" transform="rotate(-14 228 126)" />
+                  <rect x="242" y="118" width="16" height="12" rx="3" fill="#8b7a5e" transform="rotate(-4 250 124)" />
+                  <rect x="174" y="148" width="15" height="11" rx="3" fill="#776d61" transform="rotate(-42 181 153)" />
+                  <!-- 双圆形木茶几 -->
+                  <ellipse cx="236" cy="188" rx="22" ry="15" fill="#7b6857" stroke="#5a4a3c" stroke-width="1.5" />
+                  <ellipse cx="268" cy="178" rx="14" ry="10" fill="#655344" stroke="#4c3e32" stroke-width="1.5" />
+                  <circle cx="233" cy="186" r="5" fill="#52784d" />
+                  <!-- 休闲单椅 -->
+                  <rect x="172" y="210" width="26" height="18" rx="6" fill="#7e796d" stroke="#59544b" stroke-width="1.5" transform="rotate(24 185 219)" />
+                  <rect x="278" y="198" width="26" height="18" rx="6" fill="#7e796d" stroke="#59544b" stroke-width="1.5" transform="rotate(-26 291 207)" />
+                </g>
+
+                <!-- ========= 右上：弧形玻璃会议室 ========= -->
+                <g id="zone-meeting">
+                  <!-- 会议室地面微调 -->
+                  <path
+                    d="M 832 82 C 920 68, 1080 78, 1106 205 L 1106 238 C 1020 245, 920 250, 844 218 C 804 200, 804 120, 832 82 Z"
+                    fill="#bfb5a8"
+                    opacity="0.72"
+                  />
+                  <!-- 玻璃弧形隔断 -->
+                  <path
+                    d="M 822 104 C 802 152, 814 212, 868 232 C 924 252, 1018 248, 1110 236"
+                    fill="none"
+                    stroke="#33373b"
+                    stroke-width="4"
+                  />
+                  <path
+                    d="M 822 104 C 802 152, 814 212, 868 232 C 924 252, 1018 248, 1110 236"
+                    fill="none"
+                    stroke="#dce8ef"
+                    stroke-width="1.5"
+                    opacity="0.65"
+                  />
+                  <!-- 会议室长桌 -->
+                  <rect x="886" y="138" width="136" height="54" rx="10" fill="url(#desk-wood)" stroke="#4c3626" stroke-width="2" filter="url(#desk-shadow)" />
+                  <!-- 桌中绿植摆件 -->
+                  <circle cx="928" cy="165" r="5" fill="#4f7447" />
+                  <circle cx="954" cy="165" r="5.5" fill="#5b8451" />
+                  <circle cx="980" cy="165" r="5" fill="#4f7447" />
+                  <!-- 会议室椅子（上4下4） -->
+                  <g fill="#4c4e48" stroke="#2d2f2b" stroke-width="1.2">
+                    <rect x="900" y="122" width="18" height="11" rx="4" />
+                    <rect x="932" y="122" width="18" height="11" rx="4" />
+                    <rect x="964" y="122" width="18" height="11" rx="4" />
+                    <rect x="996" y="122" width="18" height="11" rx="4" />
+                    <rect x="900" y="197" width="18" height="11" rx="4" />
+                    <rect x="932" y="197" width="18" height="11" rx="4" />
+                    <rect x="964" y="197" width="18" height="11" rx="4" />
+                    <rect x="996" y="197" width="18" height="11" rx="4" />
+                  </g>
+                  <!-- 会议室餐边柜 -->
+                  <rect x="1058" y="142" width="22" height="54" rx="4" fill="#775c47" stroke="#4f3b2c" stroke-width="1.5" />
+                </g>
+
+                <!-- ========= 左下：安静专注舱 / 入口门廊 ========= -->
+                <g id="zone-focus-pods">
+                  <path
+                    d="M 96 368 C 166 368, 212 406, 206 462 C 200 508, 152 528, 102 522"
+                    fill="#b8aea2"
+                    fill-opacity="0.58"
+                    stroke="#6d645b"
+                    stroke-width="6"
+                  />
+                  <rect x="122" y="422" width="44" height="24" rx="5" fill="url(#desk-wood)" transform="rotate(-12 144 434)" />
+                  <circle cx="148" cy="462" r="10" fill="#414449" />
+                  <!-- 底部玻璃双开门 -->
+                  <g stroke="#323539" stroke-width="3">
+                    <line x1="178" y1="600" x2="256" y2="616" />
+                    <line x1="217" y1="608" x2="217" y2="628" />
+                  </g>
+                </g>
+
+                <!-- ========= 右侧：弧形咖啡吧台与绿植水景 ========= -->
+                <g id="zone-bar">
+                  <!-- 咖啡吧台 -->
+                  <path
+                    d="M 976 312 C 1022 296, 1082 308, 1110 344 L 1110 388 C 1070 370, 1022 362, 986 356 C 966 352, 958 320, 976 312 Z"
+                    fill="url(#desk-wood)"
+                    stroke="#4a3525"
+                    stroke-width="2"
+                    filter="url(#desk-shadow)"
+                  />
+                  <!-- 吧台高脚凳 -->
+                  <circle cx="994" cy="376" r="9.5" fill="#5e5a50" stroke="#3a3731" stroke-width="1.5" />
+                  <circle cx="1028" cy="382" r="9.5" fill="#5e5a50" stroke="#3a3731" stroke-width="1.5" />
+                  <circle cx="1062" cy="390" r="9.5" fill="#5e5a50" stroke="#3a3731" stroke-width="1.5" />
+                  <!-- 咖啡机细节 -->
+                  <rect x="1022" y="316" width="22" height="14" rx="3" fill="#2c2e32" />
+                  <circle cx="1062" cy="332" r="4" fill="#ebe3d6" />
+
+                  <!-- 弧形花池与水景装饰 -->
+                  <path
+                    d="M 1018 598 C 1068 575, 1104 520, 1108 456 L 1068 456 C 1054 510, 1026 550, 978 574 Z"
+                    fill="#384d35"
+                    stroke="#8e8275"
+                    stroke-width="4"
+                  />
+                  <circle cx="988" cy="516" r="30" fill="#c7b28a" stroke="#7d6b4d" stroke-width="2.5" filter="url(#soft-shadow)" />
+                  <circle cx="988" cy="516" r="23" fill="url(#accent-orb)" stroke="#e4d2ad" stroke-width="1.5" />
+                  <path d="M 974 510 Q 988 502 1002 518" fill="none" stroke="#8dc2ff" stroke-width="1.2" opacity="0.7" />
+                </g>
+
+                <!-- 盆栽点缀 -->
+                <g id="plants">
+                  <g transform="translate(362, 114)">
+                    <circle r="16" fill="#3a5934" />
+                    <circle cx="-5" cy="-4" r="10" fill="#507647" />
+                    <circle cx="6" cy="3" r="9" fill="#466b3f" />
+                  </g>
+                  <g transform="translate(766, 116)">
+                    <circle r="13" fill="#3c5c36" />
+                    <circle cx="4" cy="-3" r="8" fill="#547c4b" />
+                  </g>
+                  <g transform="translate(932, 314)">
+                    <circle r="12" fill="#3d5e37" />
+                    <circle cx="-3" cy="-3" r="7.5" fill="#557d4d" />
+                  </g>
+                  <g transform="translate(278, 578)">
+                    <circle r="15" fill="#385633" />
+                    <circle cx="5" cy="-4" r="9" fill="#4f7547" />
+                  </g>
+                  <g transform="translate(888, 586)">
+                    <circle r="16" fill="#375532" />
+                    <circle cx="-4" cy="-3" r="10" fill="#517849" />
+                  </g>
+                </g>
+
+                <!-- ========= 中心主管区地面微光地垫 ========= -->
+                <ellipse cx="600" cy="364" rx="126" ry="72" fill="url(#rug-center)" />
+                <ellipse cx="600" cy="364" rx="108" ry="60" fill="none" stroke="#b99c72" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.65" />
+
+                <!-- ========= 9 个工位办公桌（与角色坐标精准对齐） ========= -->
+                <g id="workstation-desks">
+                  <!-- 1. 正中主管位：GrokBot (600, 351) -->
+                  <g transform="translate(600, 356)" filter="url(#desk-shadow)">
+                    <path d="M -72 -18 C -46 -38, 46 -38, 72 -18 L 62 12 C 38 -3, -38 -3, -62 12 Z" fill="url(#desk-exec)" stroke="#442d1d" stroke-width="2" />
+                    <!-- 双联大屏 -->
+                    <rect x="-34" y="-29" width="31" height="14" rx="2.5" fill="#1e242c" stroke="#76899e" stroke-width="1.2" />
+                    <rect x="3" y="-29" width="31" height="14" rx="2.5" fill="#1e242c" stroke="#76899e" stroke-width="1.2" />
+                    <rect x="-31" y="-26" width="25" height="8" rx="1" fill="#3a6b8a" opacity="0.7" />
+                    <rect x="6" y="-26" width="25" height="8" rx="1" fill="#4a8072" opacity="0.7" />
+                    <!-- 办公椅 -->
+                    <ellipse cx="0" cy="20" rx="20" ry="12" fill="#33363c" stroke="#1e2024" stroke-width="1.5" />
+                  </g>
+
+                  <!-- 2. 上弧左：OpenAI工具人 (408, 243) -->
+                  <g transform="translate(408, 248)" filter="url(#desk-shadow)">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#1f252d" stroke="#77899c" stroke-width="1" />
+                    <rect x="-15" y="-17" width="30" height="6" rx="1" fill="#5e96b8" opacity="0.65" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#3d4047" />
+                  </g>
+
+                  <!-- 3. 上弧中：Gemini工具人 (600, 202) -->
+                  <g transform="translate(600, 207)" filter="url(#desk-shadow)">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#1f252d" stroke="#77899c" stroke-width="1" />
+                    <rect x="-15" y="-17" width="30" height="6" rx="1" fill="#56a183" opacity="0.65" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#3d4047" />
+                  </g>
+
+                  <!-- 4. 上弧右：DeepSeek工具人 (792, 243) -->
+                  <g transform="translate(792, 248)" filter="url(#desk-shadow)">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#1f252d" stroke="#77899c" stroke-width="1" />
+                    <rect x="-15" y="-17" width="30" height="6" rx="1" fill="#c79b52" opacity="0.7" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#3d4047" />
+                  </g>
+
+                  <!-- 5. 左翼：WorkBuddy工具人 (300, 365) -->
+                  <g transform="translate(300, 370)" filter="url(#desk-shadow)">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#1f252d" stroke="#77899c" stroke-width="1" />
+                    <rect x="-15" y="-17" width="30" height="6" rx="1" fill="#7c8b9c" opacity="0.6" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#3d4047" />
+                  </g>
+
+                  <!-- 6. 右翼：CODEX工具人 (900, 365) -->
+                  <g transform="translate(900, 370)" filter="url(#desk-shadow)">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#1f252d" stroke="#77899c" stroke-width="1" />
+                    <rect x="-15" y="-17" width="30" height="6" rx="1" fill="#c96864" opacity="0.7" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#3d4047" />
+                  </g>
+
+                  <!-- 7. 下弧左：火山方舟视频 (408, 486) -->
+                  <g transform="translate(408, 491)" filter="url(#desk-shadow)">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#1f252d" stroke="#77899c" stroke-width="1" />
+                    <rect x="-15" y="-17" width="30" height="6" rx="1" fill="#d18456" opacity="0.65" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#3d4047" />
+                  </g>
+
+                  <!-- 8. 下弧中：dr eggbot (600, 513) -->
+                  <g transform="translate(600, 518)" filter="url(#desk-shadow)">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#1f252d" stroke="#77899c" stroke-width="1" />
+                    <rect x="-15" y="-17" width="30" height="6" rx="1" fill="#5da69e" opacity="0.65" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#3d4047" />
+                  </g>
+
+                  <!-- 9. 下弧右：Claude 备用工位 (792, 486) -->
+                  <g transform="translate(792, 491)" filter="url(#desk-shadow)" opacity="0.82">
+                    <rect x="-46" y="-22" width="92" height="30" rx="12" fill="url(#desk-wood)" stroke="#493424" stroke-width="1.6" />
+                    <rect x="-18" y="-20" width="36" height="12" rx="2.5" fill="#27282c" stroke="#5d6068" stroke-width="1" />
+                    <ellipse cx="0" cy="18" rx="16" ry="10" fill="#46474d" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- 建筑外墙顶面描边高光 -->
+              <path
+                d="M 96 295 C 96 125, 250 56, 575 56 C 725 56, 785 88, 845 78 C 915 66, 1085 60, 1118 215 C 1142 330, 1135 470, 1088 552 C 1030 640, 825 636, 610 636 C 365 636, 195 634, 124 558 C 72 500, 96 392, 96 295 Z"
+                fill="none"
+                stroke="url(#wall-body)"
+                stroke-width="6"
+              />
+            </svg>
+
+            <!-- 空工位“虚位以待”淡色标识层 -->
+            <div id="office-empty-seats" class="office-empty-seats" aria-hidden="true"></div>
+
+            <!-- 交互式角色层（由 app.js 挂载与动态更新） -->
+            <div id="office-seats" class="office-seats" aria-label="办公室成员角色"></div>
+
+            <!-- 独立名牌层（置于角色与头顶气泡之上，避免被遮挡） -->
+            <div id="office-nameplates" class="office-nameplates" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="scene-footer">
+          <span class="scene-tip">点击场景角色或下方团队卡片查看任务详情 · 空闲伙伴会沿走道去休息区溜达</span>
+          <span id="scene-interval" class="scene-interval">每 5 秒自动同步</span>
+        </div>
+      </section>
+
+      <!-- 2. 我的团队（卡片网格 + 状态图例） -->
+      <section class="panel-section" aria-labelledby="team-heading">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="team-heading" class="section-title">我的团队</h2>
+            <span id="team-count" class="section-count">载入中…</span>
+          </div>
+
+          <ul class="status-legend" aria-label="状态颜色与图标图例">
+            <li class="legend-item">
+              <span class="status-dot status-running" aria-hidden="true"></span>
+              <span class="legend-icon" aria-hidden="true">⚙️</span>
+              <span>进行中</span>
+            </li>
+            <li class="legend-item">
+              <span class="status-dot status-waiting" aria-hidden="true"></span>
+              <span class="legend-icon" aria-hidden="true">⏳</span>
+              <span>等待确认</span>
+            </li>
+            <li class="legend-item">
+              <span class="status-dot status-blocked" aria-hidden="true"></span>
+              <span class="legend-icon" aria-hidden="true">⛔</span>
+              <span>卡住</span>
+            </li>
+            <li class="legend-item">
+              <span class="status-dot status-billing" aria-hidden="true"></span>
+              <span class="legend-icon" aria-hidden="true">🪙</span>
+              <span>欠费</span>
+            </li>
+            <li class="legend-item">
+              <span class="status-dot status-done" aria-hidden="true"></span>
+              <span class="legend-icon" aria-hidden="true">✅</span>
+              <span>已完成</span>
+            </li>
+            <li class="legend-item">
+              <span class="status-dot status-idle" aria-hidden="true"></span>
+              <span class="legend-icon" aria-hidden="true">💤</span>
+              <span>空闲</span>
+            </li>
+            <li class="legend-item">
+              <span class="status-dot status-offline" aria-hidden="true"></span>
+              <span class="legend-icon" aria-hidden="true">🔌</span>
+              <span>未接入</span>
+            </li>
+          </ul>
+        </div>
+
+        <div id="team-grid" class="team-grid"></div>
+      </section>
+
+      <!-- 3. 需要你关注 -->
+      <section id="attention-section" class="panel-section" aria-labelledby="attention-heading">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="attention-heading" class="section-title">需要你关注</h2>
+            <span id="attention-count" class="section-count">0 项</span>
+          </div>
+          <span class="live-badge">LIVE</span>
+        </div>
+
+        <div id="attention-list" class="attention-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- 业务流程：深色霓虹数据大屏（见 workbench.css / workbench.js） -->
+    <main class="wb" id="view-flow" role="tabpanel" aria-labelledby="view-tab-flow" hidden>
+      <header class="wb-statusbar">
+        <div class="wb-title"><span class="wb-title-dot" aria-hidden="true"></span><h2>业务工作台</h2>
+          <span id="wb-source" class="wb-source">—</span></div>
+        <div id="wb-stats" class="wb-stats" aria-live="polite"></div>
+        <time id="wb-clock" class="wb-clock">北京时间 --:--:--</time>
+      </header>
+      <div class="wb-body">
+        <nav id="wb-side" class="wb-side" aria-label="泳道导航">
+          <button type="button" data-jump="quant" title="量化流水线"><span aria-hidden="true">📈</span><em>量化</em></button>
+          <button type="button" data-jump="foreign-trade" title="外贸流水线"><span aria-hidden="true">🌍</span><em>外贸</em></button>
+          <button type="button" data-jump="douyin-shop" title="抖店流水线（预留）"><span aria-hidden="true">🛍️</span><em>抖店</em></button>
+          <button type="button" data-jump="attention" title="待关注"><span aria-hidden="true">🚨</span><em>待关注</em></button>
+        </nav>
+        <div class="wb-main">
+          <p id="wb-notice" class="wb-notice" role="status" hidden></p>
+          <div id="wb-lanes" class="wb-lanes"></div>
+          <div id="wb-widgets" class="wb-widgets"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div id="detail-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="detail-modal"
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-name"
+      tabindex="-1"
+    >
+      <div class="modal-accent-bar" id="modal-accent-bar"></div>
+      <div class="modal-header">
+        <div class="modal-identity">
+          <div id="modal-avatar-wrap" class="modal-avatar-wrap"></div>
+          <div class="modal-title-block">
+            <div class="modal-name-row">
+              <h3 id="modal-name" class="modal-name"></h3>
+              <span id="modal-lead-badge" class="lead-badge" hidden>主管</span>
+            </div>
+            <p id="modal-role" class="modal-role"></p>
+          </div>
+        </div>
+        <button id="modal-close-btn" class="modal-close" type="button" aria-label="关闭详情">
+          ×
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-parse-warning" class="modal-warning" hidden></div>
+
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>当前状态</dt>
+            <dd>
+              <span id="modal-status-pill" class="status-pill">
+                <span id="modal-status-dot" class="status-dot" aria-hidden="true"></span>
+                <span id="modal-status-text"></span>
+              </span>
+            </dd>
+          </div>
+
+          <div class="detail-row detail-row-task">
+            <dt>当前任务</dt>
+            <dd id="modal-task" class="detail-task"></dd>
+          </div>
+
+          <div class="detail-row">
+            <dt>使用模型</dt>
+            <dd id="modal-model" class="detail-mono"></dd>
+          </div>
+
+          <div class="detail-row">
+            <dt>更新时间</dt>
+            <dd id="modal-updated-at" class="detail-mono"></dd>
+          </div>
+
+          <div class="detail-row">
+            <dt>状态来源</dt>
+            <dd id="modal-source" class="detail-mono detail-muted"></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <script src="./stale.js"></script>
+  <script src="./walkgrid.js"></script>
+  <script src="./app.js"></script>
+  <script src="./workbench-core.js"></script>
+  <script src="./workbench.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "id": "eggbot",
+  "name": "dr eggbot",
+  "role": "Bot 设计",
+  "model": "eggbot-architect-v2",
+  "status": "done",
+  "task": "已完成新工位角色设定与状态汇报约定校验",
+  "updated_at": "2026-11-27T09:12:00+08:00"
+}

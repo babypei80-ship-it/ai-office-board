@@ -1,0 +1,47 @@
+# AI 办公室仓库根（与 web/、status/ 同级）。web/ 与 cloud/ 各自还有自己的 .gitignore。
+# 各 Bot 实时写入的真实心跳不入库；只保留示例文件与占位
+status/*.json
+!status/*.example.json
+!status/.gitkeep
+
+# 秘密与本地环境
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+vapid-*
+auth.json
+**/ledger.tsv
+**/ledger.csv
+
+# 备份、临时文件、日志
+*.bak
+*.bak-*
+*~
+*.tmp
+*.swp
+*.log
+
+# 工作过程文件
+web/screenshots-check/
+web/_ref/
+web/pipelines-local.json
+web/config/runtime.json
+web/PROMPT-*.md
+web/PROMPT.md
+contact.jpg
+sprites-contact.jpg
+volcano-v2.jpg
+ai-avatars.zip
+
+# 本地产物
+node_modules/
+.wrangler/
+sync-state/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

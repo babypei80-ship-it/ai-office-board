@@ -1,0 +1,9 @@
+{
+  "id": "github",
+  "name": "GitHub发布官",
+  "role": "开源发布",
+  "model": "gh-release-bot-v1",
+  "status": "idle",
+  "task": "v0.2 Release Notes 草稿已归档，当前空闲待命",
+  "updated_at": "2026-11-27T10:10:00+08:00"
+}

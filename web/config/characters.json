@@ -1,0 +1,667 @@
+{
+  "version": 3.1,
+  "scene": {
+    "width": 1536,
+    "height": 1024,
+    "background_src": "_ref/v3d/office-bg_v8d_a1.png",
+    "background_asset": "./assets/office-bg.webp",
+    "fallback_background": "./_ref/v3d/office-bg_v8d_a1.png",
+    "walk_bbox_height_px": 105,
+    "rest_bbox_height_px": 92,
+    "rest_hip_frac": [ 0.5, 0.62 ]
+  },
+  "characters": [
+    {
+      "id": "grokbot",
+      "name": "GrokBot",
+      "role": "主管",
+      "is_lead": true,
+      "force_offline": false,
+      "avatar": "./assets/avatars/grokbot.webp",
+      "avatar_src": "../avatars/grokbot.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/grokbot-seated.png",
+        "walk": "_ref/v3/actions/grokbot-walk.png",
+        "rest": "_ref/v3/actions/grokbot-rest.png"
+      },
+      "default_facing": "down",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "开会！", "汇报一下", "盯着呢" ],
+      "initial": "G",
+      "gradient": "linear-gradient(135deg, #c98a3b, #8a5321)"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI工具人",
+      "role": "文案",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/openai.webp",
+      "avatar_src": "../avatars/openai.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/openai-seated.png",
+        "walk": "_ref/v3/actions/openai-walk.png",
+        "rest": "_ref/v3/actions/openai-rest.png"
+      },
+      "default_facing": "right",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "画图中", "再来一张", "烧钱了" ],
+      "initial": "O",
+      "gradient": "linear-gradient(135deg, #2d8f7b, #1b5c4f)"
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy工具人",
+      "role": "中文润色",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/workbuddy.webp",
+      "avatar_src": "../avatars/workbuddy.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/workbuddy-seated.png",
+        "walk": "_ref/v3/actions/workbuddy-walk.png",
+        "rest": "_ref/v3/actions/workbuddy-rest.png"
+      },
+      "default_facing": "right",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "积分够吗", "交给我", "跑脚本" ],
+      "initial": "W",
+      "gradient": "linear-gradient(135deg, #4b8d6f, #2f5e49)"
+    },
+    {
+      "id": "codex",
+      "name": "CODEX工具人",
+      "role": "代码与出图",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/codex.webp",
+      "avatar_src": "../avatars/codex.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/codex-seated.png",
+        "walk": "_ref/v3/actions/codex-walk.png",
+        "rest": "_ref/v3/actions/codex-rest.png"
+      },
+      "default_facing": "right",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "欠费", "跑一下", "又报错了" ],
+      "initial": "CX",
+      "gradient": "linear-gradient(135deg, #7d53b8, #4d3078)"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek工具人",
+      "role": "数据分析与复核",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/deepseek.webp",
+      "avatar_src": "../avatars/deepseek.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/deepseek-seated.png",
+        "walk": "_ref/v3/actions/deepseek-walk.png",
+        "rest": "_ref/v3/actions/deepseek-rest.png"
+      },
+      "default_facing": "left",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "干饭", "便宜大碗", "我复核下" ],
+      "initial": "DS",
+      "gradient": "linear-gradient(135deg, #3b6fd4, #264891)"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini工具人",
+      "role": "调研与审图",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/gemini.webp",
+      "avatar_src": "../avatars/gemini.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/gemini-seated.png",
+        "walk": "_ref/v3/actions/gemini-walk.png",
+        "rest": "_ref/v3/actions/gemini-rest.png"
+      },
+      "default_facing": "left",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "写页面", "翻译一下", "布局好了" ],
+      "initial": "Ge",
+      "gradient": "linear-gradient(135deg, #4376d6, #5f52c4)"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "role": "审美与创意（备用）",
+      "is_lead": false,
+      "force_offline": true,
+      "avatar": "./assets/avatars/claude.webp",
+      "avatar_src": "../avatars/claude.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/claude-seated.png",
+        "walk": "_ref/v3/actions/claude-walk.png",
+        "rest": "_ref/v3/actions/claude-rest.png"
+      },
+      "default_facing": "left",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "加班", "摸会鱼", "等我接入" ],
+      "initial": "C",
+      "gradient": "linear-gradient(135deg, #b5734d, #7f4a2d)"
+    },
+    {
+      "id": "eggbot",
+      "name": "dr eggbot",
+      "role": "Bot 设计",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/eggbot.webp",
+      "avatar_src": "../avatars/eggbot.png",
+      "sprites": {
+        "seated": "_ref/v3e/eggbot-seated-v8e.png",
+        "walk": "_ref/v3/actions/eggbot-walk.png",
+        "rest": "_ref/v3/actions/eggbot-rest.png"
+      },
+      "default_facing": "left",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "造人中", "新同事来了", "设计一下" ],
+      "initial": "E",
+      "gradient": "linear-gradient(135deg, #3c9c92, #246962)"
+    },
+    {
+      "id": "instabox",
+      "name": "InstaBox管家",
+      "role": "服务器运维",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/instabox.webp",
+      "avatar_src": "../avatars/instabox.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/instabox-seated.png",
+        "walk": "_ref/v3/actions/instabox-walk.png",
+        "rest": "_ref/v3/actions/instabox-rest.png"
+      },
+      "default_facing": "left",
+      "action_facing": "right",
+      "scale": 1,
+      "pose_scales": {
+        "rest": 0.85
+      },
+      "catchphrases": [ "机房稳", "重启下", "服务器在线" ],
+      "initial": "IB",
+      "gradient": "linear-gradient(135deg, #2b7a9b, #1d4f6b)"
+    },
+    {
+      "id": "github",
+      "name": "GitHub发布官",
+      "role": "开源发布",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/github.webp",
+      "avatar_src": "../avatars/github.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/github-seated.png",
+        "walk": "_ref/v3/actions/github-walk.png",
+        "rest": "_ref/v3/actions/github-rest.png"
+      },
+      "default_facing": "left",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "发布！", "提个PR", "合并了" ],
+      "initial": "GH",
+      "gradient": "linear-gradient(135deg, #3c4758, #1f2630)"
+    },
+    {
+      "id": "volcano",
+      "name": "火山方舟视频",
+      "role": "视频",
+      "is_lead": false,
+      "force_offline": false,
+      "avatar": "./assets/avatars/volcano.webp",
+      "avatar_src": "../avatars/volcano.png",
+      "sprites": {
+        "seated": "_ref/v3d/seated/volcano-seated-right.png",
+        "walk": "_ref/v3/actions/volcano-walk.png",
+        "rest": "_ref/v3/actions/volcano-rest.png"
+      },
+      "default_facing": "right",
+      "action_facing": "right",
+      "scale": 1,
+      "catchphrases": [ "出片中", "渲染中", "剪一剪" ],
+      "initial": "火",
+      "gradient": "linear-gradient(135deg, #e06a3b, #b23c22)"
+    }
+  ],
+  "seats": [
+    {
+      "id": "grokbot",
+      "zone": "lead",
+      "xy": [ 798, 210 ],
+      "facing": "down",
+      "hip_frac": [ 0.5, 0.68 ],
+      "display_bbox_height_px": 100,
+      "occlusion": {
+        "below_y": 236,
+        "x_range": [ 680, 920 ]
+      },
+      "sign": "",
+      "occupant": "grokbot",
+      "entry_node": "wp_lead_rear"
+    },
+    {
+      "id": "A1",
+      "zone": "A",
+      "xy": [ 678, 425 ],
+      "facing": "right",
+      "hip_frac": [ 0.45, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 421,
+        "x_range": [ 715, 830 ]
+      },
+      "sign": "",
+      "occupant": "openai",
+      "entry_node": "wp_west_north"
+    },
+    {
+      "id": "A2",
+      "zone": "A",
+      "xy": [ 678, 535 ],
+      "facing": "right",
+      "hip_frac": [ 0.45, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 531,
+        "x_range": [ 715, 830 ]
+      },
+      "sign": "",
+      "occupant": "workbuddy",
+      "entry_node": "wp_west_mid"
+    },
+    {
+      "id": "A3",
+      "zone": "A",
+      "xy": [ 678, 650 ],
+      "facing": "right",
+      "hip_frac": [ 0.45, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 646,
+        "x_range": [ 715, 830 ]
+      },
+      "sign": "",
+      "occupant": "codex",
+      "entry_node": "aisle_hub"
+    },
+    {
+      "id": "B1",
+      "zone": "B",
+      "xy": [ 869, 425 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 421,
+        "x_range": [ 715, 830 ]
+      },
+      "sign": "",
+      "occupant": "deepseek",
+      "entry_node": "wp_east_mid"
+    },
+    {
+      "id": "B2",
+      "zone": "B",
+      "xy": [ 869, 535 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 531,
+        "x_range": [ 715, 830 ]
+      },
+      "sign": "",
+      "occupant": "gemini",
+      "entry_node": "wp_east_mid"
+    },
+    {
+      "id": "B3",
+      "zone": "B",
+      "xy": [ 869, 650 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 646,
+        "x_range": [ 715, 830 ]
+      },
+      "sign": "",
+      "occupant": "claude",
+      "entry_node": "aisle_video"
+    },
+    {
+      "id": "mgmt1",
+      "zone": "mgmt",
+      "xy": [ 228, 279 ],
+      "facing": "left",
+      "hip_frac": [ 0.49, 0.93 ],
+      "display_bbox_height_px": 84,
+      "occlusion": {
+        "backrest_polygon": [
+          [ 224, 252 ],
+          [ 246, 247 ],
+          [ 252, 268 ],
+          [ 247, 284 ],
+          [ 233, 290 ],
+          [ 223, 282 ]
+        ],
+        "backrest_min_y": 267
+      },
+      "sign": "Bot设计",
+      "occupant": "eggbot",
+      "entry_node": "door_mgmt1"
+    },
+    {
+      "id": "mgmt2",
+      "zone": "mgmt",
+      "xy": [ 243, 428 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.7 ],
+      "display_bbox_height_px": 84,
+      "occlusion": {
+        "backrest_polygon": [
+          [ 235, 405 ],
+          [ 257, 400 ],
+          [ 263, 421 ],
+          [ 258, 437 ],
+          [ 244, 443 ],
+          [ 234, 435 ]
+        ],
+        "backrest_min_y": 416
+      },
+      "sign": "机房",
+      "occupant": "instabox",
+      "entry_node": "door_mgmt2"
+    },
+    {
+      "id": "mgmt3",
+      "zone": "mgmt",
+      "xy": [ 236, 597 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.7 ],
+      "display_bbox_height_px": 84,
+      "occlusion": {
+        "backrest_polygon": [
+          [ 228, 574 ],
+          [ 250, 569 ],
+          [ 256, 590 ],
+          [ 251, 606 ],
+          [ 237, 612 ],
+          [ 227, 604 ]
+        ],
+        "backrest_min_y": 585
+      },
+      "sign": "发布",
+      "occupant": "github",
+      "entry_node": "door_mgmt3"
+    },
+    {
+      "id": "mgmt4",
+      "zone": "mgmt",
+      "xy": [ 225, 752 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.64 ],
+      "display_bbox_height_px": 88,
+      "occlusion": {
+        "below_y": 782,
+        "x_range": [ 0, 9999 ]
+      },
+      "sign": "",
+      "occupant": null,
+      "entry_node": "door_mgmt4_blank_sign"
+    },
+    {
+      "id": "video1",
+      "zone": "video",
+      "xy": [ 1179, 570 ],
+      "facing": "right",
+      "hip_frac": [ 0.45, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 566,
+        "x_range": [ 1224, 1292 ]
+      },
+      "sign": "",
+      "occupant": "volcano",
+      "entry_node": "wp_video_inside"
+    },
+    {
+      "id": "video2",
+      "zone": "video",
+      "xy": [ 1179, 677 ],
+      "facing": "right",
+      "hip_frac": [ 0.45, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 673,
+        "x_range": [ 1224, 1292 ]
+      },
+      "sign": "",
+      "occupant": null,
+      "entry_node": "wp_video_inside"
+    },
+    {
+      "id": "video3",
+      "zone": "video",
+      "xy": [ 1337, 570 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 566,
+        "x_range": [ 1224, 1292 ]
+      },
+      "sign": "",
+      "occupant": null,
+      "entry_node": "wp_video_east"
+    },
+    {
+      "id": "video4",
+      "zone": "video",
+      "xy": [ 1337, 677 ],
+      "facing": "left",
+      "hip_frac": [ 0.55, 0.62 ],
+      "display_bbox_height_px": 92,
+      "occlusion": {
+        "below_y": 673,
+        "x_range": [ 1224, 1292 ]
+      },
+      "sign": "",
+      "occupant": null,
+      "entry_node": "wp_video_east"
+    }
+  ],
+  "path_graph": {
+    "rects": {
+      "meeting": [ 1028, 116, 1459, 366 ],
+      "lounge": [ 360, 150, 610, 315 ],
+      "video_room": [ 1030, 380, 1490, 830 ]
+    },
+    "nodes": {
+      "door_mgmt1": {
+        "xy": [ 340, 250 ],
+        "type": "door"
+      },
+      "door_mgmt2": {
+        "xy": [ 345, 415 ],
+        "type": "door"
+      },
+      "door_mgmt3": {
+        "xy": [ 345, 575 ],
+        "type": "door"
+      },
+      "door_mgmt4_blank_sign": {
+        "xy": [ 345, 730 ],
+        "type": "door"
+      },
+      "door_video": {
+        "xy": [ 1040, 640 ],
+        "type": "door"
+      },
+      "door_meeting": {
+        "xy": [ 1040, 300 ],
+        "type": "door"
+      },
+      "door_lounge_open_side": {
+        "xy": [ 490, 325 ],
+        "type": "door"
+      },
+      "main_door": {
+        "xy": [ 352, 850 ],
+        "type": "door"
+      },
+      "aisle_entry": {
+        "xy": [ 352, 790 ],
+        "type": "aisle"
+      },
+      "aisle_hub": {
+        "xy": [ 560, 700 ],
+        "type": "aisle"
+      },
+      "aisle_rooms_col": {
+        "xy": [ 420, 500 ],
+        "type": "aisle"
+      },
+      "aisle_desk_south": {
+        "xy": [ 775, 835 ],
+        "type": "aisle"
+      },
+      "aisle_video": {
+        "xy": [ 985, 640 ],
+        "type": "aisle"
+      },
+      "aisle_meeting": {
+        "xy": [ 990, 360 ],
+        "type": "aisle"
+      },
+      "wp_mgmt_north": {
+        "xy": [ 400, 335 ],
+        "type": "waypoint"
+      },
+      "wp_west_north": {
+        "xy": [ 615, 340 ],
+        "type": "waypoint"
+      },
+      "wp_west_mid": {
+        "xy": [ 615, 535 ],
+        "type": "waypoint"
+      },
+      "wp_west_south": {
+        "xy": [ 615, 820 ],
+        "type": "waypoint"
+      },
+      "wp_lead_back": {
+        "xy": [ 650, 125 ],
+        "type": "waypoint"
+      },
+      "wp_lead_west": {
+        "xy": [ 640, 285 ],
+        "type": "waypoint"
+      },
+      "wp_east_mid": {
+        "xy": [ 945, 480 ],
+        "type": "waypoint"
+      },
+      "wp_east_south": {
+        "xy": [ 940, 820 ],
+        "type": "waypoint"
+      },
+      "wp_video_inside": {
+        "xy": [ 1125, 640 ],
+        "type": "waypoint"
+      },
+      "wp_video_south": {
+        "xy": [ 1260, 800 ],
+        "type": "waypoint"
+      },
+      "wp_video_east": {
+        "xy": [ 1375, 640 ],
+        "type": "waypoint"
+      },
+      "wp_lead_rear": {
+        "xy": [ 798, 125 ],
+        "type": "waypoint"
+      },
+      "wp_video_sw": {
+        "xy": [ 1125, 800 ],
+        "type": "waypoint"
+      },
+      "wp_video_se": {
+        "xy": [ 1375, 800 ],
+        "type": "waypoint"
+      }
+    },
+    "note": "v3.3 起走动改为 config/walk-grid.json 网格 A* 自动寻路；nodes 只作具名点位（走道点/门口），手工连线 edges 已删除，seats.entry_node 不再使用",
+    "wander_nodes": [
+      "aisle_hub",
+      "aisle_rooms_col",
+      "aisle_desk_south",
+      "aisle_video",
+      "aisle_meeting",
+      "wp_west_mid",
+      "wp_west_south",
+      "wp_east_mid",
+      "wp_east_south"
+    ]
+  },
+  "lounge_spots": [
+    {
+      "id": "sofa_left",
+      "kind": "sit",
+      "xy": [ 403, 250 ],
+      "hip_frac": [ 0.5, 0.62 ],
+      "entry_node": "door_lounge_open_side",
+      "facing": "right"
+    },
+    {
+      "id": "sofa_right",
+      "kind": "sit",
+      "xy": [ 437, 243 ],
+      "hip_frac": [ 0.5, 0.62 ],
+      "entry_node": "door_lounge_open_side",
+      "facing": "right"
+    },
+    {
+      "id": "stool_left",
+      "kind": "sit",
+      "xy": [ 534, 227 ],
+      "hip_frac": [ 0.5, 0.62 ],
+      "entry_node": "door_lounge_open_side",
+      "facing": "left"
+    },
+    {
+      "id": "stool_right",
+      "kind": "sit",
+      "xy": [ 573, 227 ],
+      "hip_frac": [ 0.5, 0.62 ],
+      "entry_node": "door_lounge_open_side",
+      "facing": "left"
+    },
+    {
+      "id": "stand_table",
+      "kind": "stand",
+      "xy": [ 522, 302 ],
+      "entry_node": "door_lounge_open_side",
+      "facing": "left"
+    },
+    {
+      "id": "stand_window",
+      "kind": "stand",
+      "xy": [ 600, 292 ],
+      "entry_node": "door_lounge_open_side",
+      "facing": "left"
+    }
+  ]
+}

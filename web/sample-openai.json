@@ -1,0 +1,9 @@
+{
+  "id": "openai",
+  "name": "OpenAI工具人",
+  "role": "文案",
+  "model": "gpt-6.2-sol medium",
+  "status": "billing",
+  "task": "OpenAI API 额度用尽，等充值",
+  "updated_at": "2026-11-27T10:25:00+08:00"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "grokbot",
+  "name": "GrokBot",
+  "role": "主管",
+  "model": "grok-4-coordinator",
+  "status": "running",
+  "task": "统筹十一个工位的本周交付节奏并汇总各模块进度",
+  "updated_at": "2026-11-27T10:56:00+08:00"
+}

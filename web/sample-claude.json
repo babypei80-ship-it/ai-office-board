@@ -1,0 +1,9 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "role": "审美与创意（备用）",
+  "model": "",
+  "status": "offline",
+  "task": "备用席位，暂未接入",
+  "updated_at": ""
+}
