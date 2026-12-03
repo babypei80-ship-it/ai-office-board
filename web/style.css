@@ -1155,6 +1155,71 @@ body {
   text-overflow: ellipsis;
 }
 
+/* ---------------- 额度 ---------------- */
+
+.quota-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+
+.quota-card {
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--quota-accent, var(--border-subtle));
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+}
+
+.quota-card.status-blocked { --quota-accent: var(--status-blocked); }
+.quota-card.status-waiting { --quota-accent: var(--status-waiting); }
+
+.quota-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.quota-card-header h3 {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.quota-card p,
+.quota-spend,
+#quota-status {
+  margin: 0;
+}
+
+.quota-card .quota-balance {
+  margin: 7px 0 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.quota-meta,
+.quota-grants,
+.quota-spend {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.quota-grants {
+  margin: 3px 0;
+  padding-inline-start: 1.3em;
+}
+
+.quota-notes {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 /* ---------------- 需要你关注 ---------------- */
 
 .live-badge {
@@ -1656,4 +1721,134 @@ body {
   background: #e8ebef;
   border: 1px dashed #9aa4b0;
   border-radius: 999px;
+}
+
+/* ---------------- 额度手工修改 ---------------- */
+
+.quota-card-header .quota-edit-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quota-edit-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.quota-edit-dialog .modal-header {
+  flex-shrink: 0;
+}
+
+.quota-edit-form {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 20px 20px;
+}
+
+.quota-edit-lead {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.quota-edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.quota-edit-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quota-edit-col-wide {
+  grid-column: 1 / -1;
+}
+
+.quota-edit-form label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quota-edit-form input,
+.quota-edit-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 7px 10px;
+}
+
+.quota-edit-form textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.quota-edit-form input:focus,
+.quota-edit-form textarea:focus {
+  outline: 2px solid #c8d4ce;
+  outline-offset: 1px;
+  border-color: var(--border-strong);
+}
+
+.quota-edit-help {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.quota-edit-msg {
+  margin: 10px 0 0;
+  min-height: 18px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.quota-edit-msg.is-error {
+  color: var(--status-blocked);
+}
+
+.quota-edit-msg.is-ok {
+  color: #197c4c;
+}
+
+.quota-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 16px;
+  padding: 12px 0 0;
+  background: var(--bg-surface);
+  box-shadow: 0 -12px 16px -8px rgba(18, 22, 20, 0.12);
+}
+
+@media (max-width: 560px) {
+  .quota-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quota-edit-col-wide {
+    grid-column: 1;
+  }
 }

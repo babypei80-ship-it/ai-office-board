@@ -72,8 +72,8 @@ cp config/runtime.example.json config/runtime.json   # 然后按需修改
 
 ## 3. 走路动画 / Walk animations
 
-- 11 个角色都有 **4 帧走路条带**：`assets/sprites/<id>-walk-sheet.png`。开关、帧序、脚底锚点、帧时长、模式都在 `config/walk-cycles.json`：
-  - `enabled`：是否用条带；`false` 时退回单帧加轻压/摇摆的旧动画。
+- 11 个角色都带有 **4 帧走路条带**文件：`assets/sprites/<id>-walk-sheet.png`。开关、帧序、脚底锚点、帧时长、模式都在 `config/walk-cycles.json`：
+  - `enabled`：是否用条带；`false` 时退回单帧 `walk.webp` 加轻压/摇摆的旧动画。自 v1.1.0 起，Claude、DeepSeek、CODEX 为 `enabled=false`，使用正式静帧（坐/歇/走单帧 WebP）；旧 4 帧条带文件保留但不再播放。本仓库不收入、也不播放 8 帧循环。
   - `frame_order`：播放顺序（例如 `[0, 3, 2, 1]`）；`anchor`：脚底锚点（对齐路径点）；`frame_ms`：每帧毫秒数；`mode`：`step`（迈步）或 `hop`（跳步，配 `lift_px`）。
   - 朝左时整张条带镜像；播帧时不再叠加原来的上下压缩和左右摇摆。
 - 角色按路径网格走动：`config/walk-grid.json`（8px 一格，障碍外扩 8px）由 `tools/build_walk_grid.py` 离线生成，`walkgrid.js` 在页面里做 A* + 视线拉直。改了底图、座位或障碍后重跑：
@@ -84,7 +84,7 @@ cp config/runtime.example.json config/runtime.json   # 然后按需修改
 - 改了条带或配置后，把 `sw.js` 顶部的 `CACHE_VERSION` 加一（并同步 `tools/test_workbench.js` 里钉住的版本号）。
 - 行为规则：`running/waiting/blocked/billing` 坐在工位；`idle/done` 每隔一段时间（样例模式 8~20 秒，真实模式 2~5 分钟）去休息区或走道逛一圈；`offline` 留在工位轻微摸鱼；开启系统“减少动态效果”时关闭走动。
 
-*Every bot has a 4-frame walk sheet driven by `config/walk-cycles.json` (frame order, foot anchor, frame time, `step`/`hop`). Paths come from a pre-baked walk grid; re-run `tools/build_walk_grid.py` and `tools/check_paths.py` after changing the map. Bump `CACHE_VERSION` in `sw.js` after changing any cached file.*
+*Most bots use a 4-frame walk sheet driven by `config/walk-cycles.json`. Claude, DeepSeek and CODEX have their sheets disabled and fall back to a single official `walk.webp` still. Re-run `tools/build_walk_grid.py` and `tools/check_paths.py` after changing the map. Bump `CACHE_VERSION` in `sw.js` after changing any cached file (currently `v12`).*
 
 ## 4. 业务工作台 / Business workbench
 
@@ -208,11 +208,12 @@ cp config/runtime.example.json config/runtime.json   # 然后按需修改
 
 ```bash
 python3 tools/check_paths.py                 # 路线检查：穿障碍 / 未经门进出必须为 0
-for f in app.js stale.js walkgrid.js workbench-core.js workbench.js sw.js; do node --check "$f"; done
+for f in app.js quota.js stale.js walkgrid.js workbench-core.js workbench.js sw.js; do node --check "$f"; done
 node tools/test_cloud_api_param.js           # api_base 只能来自 runtime.json
 node tools/test_sw_cacheable.js              # Service Worker 只缓存同源完整 200
 node --test tools/test_workbench.js          # 工作台：摘要过滤、归类、高亮、转义、样例、外壳引用
 node --test tools/test_stale.js              # 过期提示：边界、非法时间戳、done/idle、样例
+node --test tools/test_quota_edit_ui.js      # 额度编辑：未保存确认、触摸遮罩不关
 ```
 
 Worker 与 `sync.py` 的测试见 `cloud/run-tests.sh`。
@@ -222,6 +223,7 @@ Worker 与 `sync.py` 的测试见 `cloud/run-tests.sh`。
 | 路径 | 说明 |
 |---|---|
 | `index.html` / `style.css` / `app.js` | 页面结构、样式、办公室逻辑（配置加载、锚点与遮挡、寻路、行为调度、轮询、弹窗） |
+| `quota.js` | 额度面板与手工改额度弹窗（有未保存改动时先确认；触摸设备点遮罩不关） |
 | `stale.js` | “可能过期”的纯函数与阈值常量（办公室与工作台共用） |
 | `walkgrid.js` | 可行走网格上的 A* 寻路 |
 | `workbench-core.js` / `workbench.js` / `workbench.css` | 业务工作台：纯逻辑 + HTML 生成 / DOM 与取数 / 样式 |

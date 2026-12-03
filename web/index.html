@@ -590,6 +590,16 @@
         <div id="team-grid" class="team-grid"></div>
       </section>
 
+      <section id="quota-section" class="panel-section" aria-labelledby="quota-heading">
+        <div class="section-header">
+          <h2 id="quota-heading" class="section-title">额度</h2>
+          <span id="quota-timezone" class="section-count" hidden></span>
+        </div>
+        <p id="quota-status" class="attention-empty" role="status">额度数据加载中…</p>
+        <div id="quota-grid" class="quota-grid" hidden></div>
+        <p id="quota-spend" class="quota-spend" hidden></p>
+      </section>
+
       <!-- 3. 需要你关注 -->
       <section id="attention-section" class="panel-section" aria-labelledby="attention-heading">
         <div class="section-header">
@@ -693,9 +703,73 @@
     </div>
   </div>
 
-  <script src="./stale.js"></script>
+  <div id="quota-edit-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="quota-edit-dialog"
+      class="modal-dialog quota-edit-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quota-edit-title"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <h3 id="quota-edit-title" class="modal-name">修改额度</h3>
+        <button id="quota-edit-close-btn" class="modal-close" type="button" aria-label="关闭修改额度">×</button>
+      </div>
+      <form id="quota-edit-form" class="quota-edit-form" novalidate>
+        <p id="quota-edit-lead" class="quota-edit-lead"></p>
+        <div class="quota-edit-grid">
+          <div class="quota-edit-col">
+            <label for="quota-edit-remaining">剩余</label>
+            <input id="quota-edit-remaining" name="remaining" type="text" inputmode="decimal" autocomplete="off" />
+          </div>
+          <div class="quota-edit-col">
+            <label for="quota-edit-used">已用</label>
+            <input id="quota-edit-used" name="used" type="text" inputmode="decimal" autocomplete="off" />
+          </div>
+          <div class="quota-edit-col">
+            <label for="quota-edit-total">总量</label>
+            <input id="quota-edit-total" name="total" type="text" inputmode="decimal" autocomplete="off" />
+          </div>
+          <div class="quota-edit-col">
+            <label for="quota-edit-unit">单位</label>
+            <input id="quota-edit-unit" name="unit" type="text" maxlength="80" autocomplete="off" />
+          </div>
+          <div class="quota-edit-col quota-edit-col-wide">
+            <label for="quota-edit-plan">套餐</label>
+            <input id="quota-edit-plan" name="plan" type="text" maxlength="80" autocomplete="off" />
+          </div>
+          <div class="quota-edit-col">
+            <label for="quota-edit-as_of">截至时间</label>
+            <input id="quota-edit-as_of" name="as_of" type="text" maxlength="80" autocomplete="off" placeholder="2026-12-02 或带时区的 ISO" />
+          </div>
+          <div class="quota-edit-col">
+            <label for="quota-edit-expires_at">到期时间</label>
+            <input id="quota-edit-expires_at" name="expires_at" type="text" maxlength="80" autocomplete="off" placeholder="2026-12-31 或带时区的 ISO" />
+          </div>
+          <div class="quota-edit-col">
+            <label for="quota-edit-reset_at">重置时间</label>
+            <input id="quota-edit-reset_at" name="reset_at" type="text" maxlength="80" autocomplete="off" placeholder="2026-12-02T00:00:00-06:00" />
+          </div>
+          <div class="quota-edit-col quota-edit-col-wide">
+            <label for="quota-edit-notes">备注</label>
+            <textarea id="quota-edit-notes" name="notes" maxlength="500" rows="3"></textarea>
+          </div>
+        </div>
+        <p class="quota-edit-help">数字留空表示未填。不要填写密钥或访问口令。</p>
+        <p id="quota-edit-msg" class="quota-edit-msg" role="status" aria-live="polite"></p>
+        <div class="quota-edit-actions">
+          <button type="button" id="quota-edit-cancel" class="btn-subtle">取消</button>
+          <button type="submit" id="quota-edit-save" class="btn-subtle btn-primary-subtle">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <script src="./stale.js"></script>
   <script src="./walkgrid.js"></script>
   <script src="./app.js"></script>
+  <script src="./quota.js"></script>
   <script src="./workbench-core.js"></script>
   <script src="./workbench.js"></script>
 </body>

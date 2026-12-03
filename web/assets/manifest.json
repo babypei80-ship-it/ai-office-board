@@ -173,52 +173,52 @@
     "codex": {
       "seated": {
         "path": "assets/sprites/codex-seated.webp",
-        "width": 384,
+        "width": 381,
         "height": 600,
         "cropped": true,
-        "cropped_width": 929,
-        "cropped_height": 1452,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 103,
+        "cropped_height": 162,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          37,
-          26,
-          966,
-          1478
+          44,
+          8,
+          147,
+          170
         ],
         "alpha_threshold": 20
       },
       "walk": {
         "path": "assets/sprites/codex-walk.webp",
-        "width": 356,
+        "width": 367,
         "height": 600,
         "cropped": true,
-        "cropped_width": 730,
-        "cropped_height": 1230,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 99,
+        "cropped_height": 162,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          147,
-          153,
-          877,
-          1383
+          46,
+          15,
+          145,
+          177
         ],
         "alpha_threshold": 20
       },
       "rest": {
         "path": "assets/sprites/codex-rest.webp",
-        "width": 371,
+        "width": 381,
         "height": 600,
         "cropped": true,
-        "cropped_width": 681,
-        "cropped_height": 1100,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 103,
+        "cropped_height": 162,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          171,
-          218,
-          852,
-          1318
+          44,
+          8,
+          147,
+          170
         ],
         "alpha_threshold": 20
       }
@@ -226,52 +226,52 @@
     "deepseek": {
       "seated": {
         "path": "assets/sprites/deepseek-seated.webp",
-        "width": 366,
+        "width": 381,
         "height": 600,
         "cropped": true,
-        "cropped_width": 867,
-        "cropped_height": 1421,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 103,
+        "cropped_height": 162,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          100,
-          63,
-          967,
-          1484
+          44,
+          8,
+          147,
+          170
         ],
         "alpha_threshold": 20
       },
       "walk": {
         "path": "assets/sprites/deepseek-walk.webp",
-        "width": 370,
+        "width": 320,
         "height": 600,
         "cropped": true,
-        "cropped_width": 758,
-        "cropped_height": 1230,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 86,
+        "cropped_height": 161,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          133,
-          153,
-          891,
-          1383
+          53,
+          15,
+          139,
+          176
         ],
         "alpha_threshold": 20
       },
       "rest": {
         "path": "assets/sprites/deepseek-rest.webp",
-        "width": 357,
+        "width": 381,
         "height": 600,
         "cropped": true,
-        "cropped_width": 655,
-        "cropped_height": 1100,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 103,
+        "cropped_height": 162,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          184,
-          218,
-          839,
-          1318
+          44,
+          8,
+          147,
+          170
         ],
         "alpha_threshold": 20
       }
@@ -332,52 +332,52 @@
     "claude": {
       "seated": {
         "path": "assets/sprites/claude-seated.webp",
-        "width": 396,
+        "width": 370,
         "height": 600,
         "cropped": true,
-        "cropped_width": 976,
-        "cropped_height": 1477,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 100,
+        "cropped_height": 162,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          31,
-          39,
-          1007,
-          1516
+          46,
+          8,
+          146,
+          170
         ],
         "alpha_threshold": 20
       },
       "walk": {
         "path": "assets/sprites/claude-walk.webp",
-        "width": 332,
+        "width": 342,
         "height": 600,
         "cropped": true,
-        "cropped_width": 680,
-        "cropped_height": 1230,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 93,
+        "cropped_height": 163,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          172,
-          153,
-          852,
-          1383
+          49,
+          14,
+          142,
+          177
         ],
         "alpha_threshold": 20
       },
       "rest": {
         "path": "assets/sprites/claude-rest.webp",
-        "width": 384,
+        "width": 370,
         "height": 600,
         "cropped": true,
-        "cropped_width": 704,
-        "cropped_height": 1100,
-        "original_width": 1024,
-        "original_height": 1536,
+        "cropped_width": 100,
+        "cropped_height": 162,
+        "original_width": 192,
+        "original_height": 180,
         "bbox": [
-          160,
-          218,
-          864,
-          1318
+          46,
+          8,
+          146,
+          170
         ],
         "alpha_threshold": 20
       }

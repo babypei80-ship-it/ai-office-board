@@ -559,9 +559,22 @@
     }
   }
 
+  let quotaEditorOpen = false;
+
   function syncClearTokenButton() {
     if (!dom.clearTokenBtn) return;
     dom.clearTokenBtn.hidden = !(effectiveMode === 'cloud' && Boolean(readStoredToken()));
+    const locked = quotaEditorOpen;
+    dom.clearTokenBtn.disabled = locked;
+    if (locked) {
+      dom.clearTokenBtn.setAttribute('aria-disabled', 'true');
+      dom.clearTokenBtn.title = '请先关闭修改额度窗口';
+    } else {
+      dom.clearTokenBtn.removeAttribute('aria-disabled');
+      if (dom.clearTokenBtn.title === '请先关闭修改额度窗口') {
+        dom.clearTokenBtn.title = '';
+      }
+    }
   }
 
   function showCloudAuthPanel(message, isError) {
@@ -2124,16 +2137,30 @@
 
     if (dom.clearTokenBtn) {
       dom.clearTokenBtn.addEventListener('click', () => {
-        clearStoredToken();
-        if (dom.cloudTokenInput) {
-          dom.cloudTokenInput.value = '';
+        const clearToken = () => {
+          clearStoredToken();
+          if (dom.cloudTokenInput) {
+            dom.cloudTokenInput.value = '';
+          }
+          setConnectionNotice('');
+          currentBackoffMs = 0;
+          showCloudAuthPanel('请输入看板访问口令', false);
+          if (dom.cloudTokenInput) {
+            dom.cloudTokenInput.focus();
+          }
+        };
+        if (window.QuotaEditUI && typeof window.QuotaEditUI.handleClearTokenClick === 'function') {
+          window.QuotaEditUI.handleClearTokenClick({
+            disabled: Boolean(dom.clearTokenBtn.disabled),
+            editorOpen: quotaEditorOpen,
+            confirm: (message) => window.confirm(message),
+            onClear: clearToken,
+          });
+          return;
         }
-        setConnectionNotice('');
-        currentBackoffMs = 0;
-        showCloudAuthPanel('请输入看板访问口令', false);
-        if (dom.cloudTokenInput) {
-          dom.cloudTokenInput.focus();
-        }
+        if (dom.clearTokenBtn.disabled || quotaEditorOpen) return;
+        if (!window.confirm('确定退出并清除本机保存的看板口令吗？')) return;
+        clearToken();
       });
     }
   }
@@ -3401,6 +3428,10 @@
     whenReady: () => runtimeReadyPromise,
     apiBase: () => runtimeConfig.api_base,
     token: () => readStoredToken(),
+    setQuotaEditorOpen: (open) => {
+      quotaEditorOpen = Boolean(open);
+      syncClearTokenButton();
+    },
     needAuth: () => showCloudAuthPanel('请输入看板访问口令', false),
     authFailed: () => {
       clearStoredToken();

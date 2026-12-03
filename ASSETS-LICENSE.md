@@ -34,6 +34,14 @@ The artwork in `avatars/`, `sprites/`, and generated `web/assets/` is distribute
 
 `web/assets/**/*.webp` 和 `web/assets/manifest.json` 由 `web/tools/build_assets.py` 从上述 PNG 裁剪、缩放、转码得到，版权与授权随原图，同样按 MIT 分发。
 
+## 2026-12 Set A 正式静帧（Claude、DeepSeek、CODEX）
+
+`web/assets/avatars/{claude,deepseek,codex}.webp` 与 `web/assets/sprites/{claude,deepseek,codex}-{seated,rest,walk}.webp` 是 2026-12 为公开看板重绘的正式静帧，不再由根目录 `avatars/`、`sprites/` 里的 v1.0.0 PNG 经 `build_assets.py` 生成。根目录这两处 PNG 仍是 v1.0.0 的官方原图，本版未改。
+
+重绘时使用的头像参考图（各角色 `original-badge.png`）与仓库已公开的 `avatars/{claude,deepseek,codex}.png` 在转换为 RGBA 后逐像素一致。坐/走参考图是同批官方立绘的高分辨率 PNG。生成工具为项目所用的内置 `image_gen`。与上文 v1.0.0 原图已记录的 `gpt-image-2.6-sunburst` 不同，本批重绘的制作记录未记录底层模型 ID。成品静帧由官方 `build_assets.py` 的 `build_sprite` / `build_avatar` 从 192×180 源帧裁切转码：坐/歇来自 `frames/idle/00.png`，走来自 `frames/done/00.png`（单帧站姿，发布包内没有 8 帧循环条带）。版权人仍为 Lei Pei（2026），默认与代码同样按 MIT 授权。
+
+本仓库**不收入** 8 帧坐姿/庆祝循环布，也不收入本地私人桌宠包或第三方桌宠素材。
+
 ## 未收入本仓库的图片
 
 以下第三方或过程文件只出现在工作目录，没有复制进本发布包：

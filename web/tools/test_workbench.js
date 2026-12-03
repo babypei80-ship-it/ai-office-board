@@ -175,13 +175,13 @@ test('formatUpdated：北京时间固定 UTC+8；非法时间不抛错', () => {
   assert.equal(core.formatUpdated('昨天', NOW), '时间未知');
 });
 
-test('外壳：index.html 有切换标签与工作台脚本；sw.js 预缓存新文件且 CACHE_VERSION=v8', () => {
+test('外壳：index.html 有切换标签与工作台脚本；sw.js 预缓存新文件且 CACHE_VERSION=v12', () => {
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
   for (const needle of ['id="view-tab-office"', 'id="view-tab-flow"', 'id="view-flow"', 'workbench.css', 'workbench-core.js', 'workbench.js']) {
     assert.ok(html.includes(needle), needle);
   }
   const sw = fs.readFileSync(path.join(WEB, 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_VERSION = 'v8';/);
+  assert.match(sw, /const CACHE_VERSION = 'v12';/);
   for (const f of ['workbench.css', 'workbench-core.js', 'workbench.js']) {
     assert.ok(sw.includes(`'./${f}'`), f);
     assert.ok(fs.existsSync(path.join(WEB, f)), f);

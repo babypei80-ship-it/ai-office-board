@@ -7,7 +7,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v12';
 const CACHE_PREFIX = 'ai-office-';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
@@ -21,6 +21,7 @@ const CORE_SHELL = [
   './index.html',
   './style.css',
   './app.js',
+  './quota.js',
   './stale.js',
   './walkgrid.js',
   './workbench.css',

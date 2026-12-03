@@ -13,8 +13,9 @@
 
 ## 功能 / Features
 
-- **办公室场景**：11 个角色（含备用席位），按 `status/<id>.json` 显示为坐着工作、走路、休息或冒口头禅；点击角色或卡片查看任务、模型和更新时间。
-- **走路动画**：4 帧走路、可行走网格上的 A* 寻路，空闲或已完成的角色会去休息区。
+- **办公室场景**：11 个角色（含备用席位），按 `status/<id>.json` 显示为坐着工作、走路、休息或冒口头禅；点击角色或卡片查看任务、模型和更新时间。Claude、DeepSeek、CODEX 使用 2026-12 正式静帧与头像（坐/歇/走单帧）。
+- **走路动画**：多数角色仍用 4 帧走路条带和可行走网格上的 A* 寻路；Claude、DeepSeek、CODEX 的条带已关闭（`walk-cycles.json` 中 `enabled=false`），走动时显示单帧 `walk.webp`。空闲或已完成的角色会去休息区。
+- **额度面板**：可查看各模型额度，并手工修改本机记录；有未保存改动时关闭前会先确认，触摸设备点遮罩不会关闭编辑窗。
 - **业务工作台**：把各项目的交接单按阶段归类，高亮「等你」「阻塞」「超预算」。
 - **“可能过期”提示**：`running` / `waiting` / `blocked` 超过 6 小时没更新，会置灰并标注，不改状态值（见 [STATUS-SPEC.md](STATUS-SPEC.md)）。
 - **手机 App 与推送**：PWA，可离线打开外壳；状态变为 blocked / waiting / billing 时 Web Push 通知（Worker 内用 WebCrypto 实现，无第三方库）。
@@ -80,11 +81,12 @@ python3 scripts/write-status.py --dir status --id github --name "示例 Bot" \
 # 前端（在 web/ 下）
 cd web
 python3 tools/check_paths.py
-for f in app.js stale.js walkgrid.js workbench-core.js workbench.js sw.js; do node --check "$f"; done
+for f in app.js quota.js stale.js walkgrid.js workbench-core.js workbench.js sw.js; do node --check "$f"; done
 node tools/test_cloud_api_param.js
 node tools/test_sw_cacheable.js
 node --test tools/test_workbench.js
 node --test tools/test_stale.js
+node --test tools/test_quota_edit_ui.js
 
 # Worker 与同步脚本（在 cloud/ 下）
 cd ../cloud && ./run-tests.sh

@@ -67,7 +67,7 @@
       "note": "v2 审图可接入：光环黑孔、胸章 ✓ 反字及 f1/f3 重复已修。本轮未单独放大抽查，按审图接入。"
     },
     "codex": {
-      "enabled": true,
+      "enabled": false,
       "file": "./assets/sprites/codex-walk-sheet.png",
       "frame_w": 144,
       "frame_h": 256,
@@ -85,10 +85,10 @@
         2,
         3
       ],
-      "note": "v2 审图可接入：尾圈/裙下黑孔已清，f1 后踢/f3 前抬与臂摆交替清晰。本轮未单独放大抽查，按审图接入。"
+      "note": "v2 审图可接入：尾圈/裙下黑孔已清，f1 后踢/f3 前抬与臂摆交替清晰。本轮未单独放大抽查，按审图接入。 [20261202 Set A 导入：新形象为 192×180、8 帧坐姿/庆祝循环，没有新的走路条带；已关闭旧 4 帧 256 高走动图，走动改用单帧 walk.webp（done/00 站姿）。旧 walk-sheet.png 文件保留未覆盖。]"
     },
     "deepseek": {
-      "enabled": true,
+      "enabled": false,
       "file": "./assets/sprites/deepseek-walk-sheet.png",
       "frame_w": 152,
       "frame_h": 256,
@@ -106,7 +106,7 @@
         2,
         3
       ],
-      "note": "来源 walk-v3。抽查：f1 裙右下残膝已去掉，f0/f2 双臂已对调。证据 v4/spot-check/。"
+      "note": "来源 walk-v3。抽查：f1 裙右下残膝已去掉，f0/f2 双臂已对调。证据 v4/spot-check/。 [20261202 Set A 导入：新形象为 192×180、8 帧坐姿/庆祝循环，没有新的走路条带；已关闭旧 4 帧 256 高走动图，走动改用单帧 walk.webp（done/00 站姿）。旧 walk-sheet.png 文件保留未覆盖。]"
     },
     "gemini": {
       "enabled": true,
@@ -130,7 +130,7 @@
       "note": "v2 审图可接入：金环黑孔与 f1/f3 重复、臂摆同向已修。本轮未单独放大抽查，按审图接入。"
     },
     "claude": {
-      "enabled": true,
+      "enabled": false,
       "file": "./assets/sprites/claude-walk-sheet.png",
       "frame_w": 136,
       "frame_h": 256,
@@ -148,7 +148,7 @@
         2,
         3
       ],
-      "note": "v2 抽查：f1 后踢、f3 前抬已实看。f0/f2 下半身因裙摆剪影接近记存疑，循环可读。"
+      "note": "v2 抽查：f1 后踢、f3 前抬已实看。f0/f2 下半身因裙摆剪影接近记存疑，循环可读。 [20261202 Set A 导入：新形象为 192×180、8 帧坐姿/庆祝循环，没有新的走路条带；已关闭旧 4 帧 256 高走动图，走动改用单帧 walk.webp（done/00 站姿）。旧 walk-sheet.png 文件保留未覆盖。]"
     },
     "eggbot": {
       "enabled": true,
